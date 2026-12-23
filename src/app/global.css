@@ -1,0 +1,119 @@
+@import 'tailwindcss';
+@import 'fumadocs-ui/css/neutral.css';
+@import 'fumadocs-ui/css/preset.css';
+@import 'katex/dist/katex.min.css';
+@import 'mafs/core.css';
+@import 'mafs/font.css';
+
+/* Kami · 紙 — Warm Parchment & Ink-Blue Design System */
+:root {
+  --kami-parchment: #f5f4ed;
+  --kami-ivory: #faf9f5;
+  --kami-sand: #e8e6dc;
+  --kami-inline-bg: #f0eee6;
+  --kami-ink: #1B365D;
+  --kami-ink-light: #2D5A8A;
+  --kami-tag-bg: #E4ECF5;
+  --kami-near-black: #141413;
+  --kami-dark-warm: #3d3d3a;
+  --kami-olive: #504e49;
+  --kami-stone: #6b6a64;
+  --kami-border: #e8e6dc;
+  --kami-border-soft: #e5e3d8;
+  --kami-line: #d8d5c8;
+
+  /* Override Fumadocs neutral tokens with Kami warm parchment */
+  --color-fd-background: #f5f4ed;
+  --color-fd-foreground: #141413;
+  --color-fd-muted: #f0eee6;
+  --color-fd-muted-foreground: #504e49;
+  --color-fd-popover: #faf9f5;
+  --color-fd-popover-foreground: #141413;
+  --color-fd-card: #faf9f5;
+  --color-fd-card-foreground: #141413;
+  --color-fd-border: #e5e3d8;
+  --color-fd-primary: #1B365D;
+  --color-fd-primary-foreground: #faf9f5;
+  --color-fd-secondary: #e8e6dc;
+  --color-fd-secondary-foreground: #141413;
+  --color-fd-accent: #e8e6dc;
+  --color-fd-accent-foreground: #141413;
+  --color-fd-ring: #1B365D;
+}
+
+.dark {
+  --color-fd-background: #141413;
+  --color-fd-foreground: #f0eee6;
+  --color-fd-muted: #222220;
+  --color-fd-muted-foreground: #a8a69e;
+  --color-fd-popover: #1c1c1a;
+  --color-fd-popover-foreground: #f0eee6;
+  --color-fd-card: #1c1c1a;
+  --color-fd-card-foreground: #f0eee6;
+  --color-fd-border: #2e2e2a;
+  --color-fd-primary: #6b9bd2;
+  --color-fd-primary-foreground: #141413;
+  --color-fd-secondary: #2a2a27;
+  --color-fd-secondary-foreground: #f0eee6;
+  --color-fd-accent: #2a2a27;
+  --color-fd-accent-foreground: #f0eee6;
+  --color-fd-ring: #6b9bd2;
+}
+
+html {
+  scrollbar-gutter: stable;
+}
+
+html > body[data-scroll-locked] {
+  margin-right: 0px !important;
+  --removed-body-scroll-bar-size: 0px !important;
+}
+
+body {
+  background-color: var(--color-fd-background);
+  color: var(--color-fd-foreground);
+  letter-spacing: 0.01em;
+}
+
+/* Kami editorial serif headings & prose */
+.font-kami-serif,
+.prose h1,
+.prose h2,
+.prose h3,
+article h1,
+article h2,
+article h3 {
+  font-family: "Songti SC", "Source Han Serif SC", "Noto Serif SC", "STSong", Georgia, serif;
+  font-weight: 500;
+  letter-spacing: 0.015em;
+}
+
+/* Mafs wrapper in Kami flat paper aesthetic */
+.mafs-wrapper {
+  border-radius: 0.5rem;
+  overflow: hidden;
+  border: 1px solid var(--color-fd-border);
+  background: var(--color-fd-background);
+}
+
+.dark .MafsView {
+  --mafs-bg: #181816;
+  --mafs-fg: #f0eee6;
+  --mafs-origin-color: #8b8980;
+  --mafs-line-color: rgba(240, 238, 230, 0.08);
+  --mafs-axis-color: rgba(240, 238, 230, 0.35);
+}
+
+.MafsView {
+  --mafs-bg: #faf9f5;
+  --mafs-fg: #141413;
+  --mafs-line-color: rgba(20, 20, 19, 0.07);
+  --mafs-axis-color: rgba(20, 20, 19, 0.35);
+}
+
+/* KaTeX overflow handling */
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.35rem 0;
+}
