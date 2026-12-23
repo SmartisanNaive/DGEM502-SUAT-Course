@@ -5,7 +5,7 @@ import './global.css';
 export const metadata: Metadata = {
   title: {
     template: '%s | 数值分析 DGEM502 期末复习',
-    default: '数值分析 DGEM502 · 期末复习与交互实验室',
+    default: '数值分析 DGEM502 · 考前复习',
   },
   description: '基于课程笔记与137题星级题库的纯前端数值分析期末复习平台，集成 Mafs 交互式数值实验与在线刷题。',
 };

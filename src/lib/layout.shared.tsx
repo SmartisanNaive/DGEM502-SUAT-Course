@@ -13,16 +13,11 @@ export function baseOptions(): BaseLayoutProps {
       ),
     },
     links: [
-      {
-        text: '知识点精讲',
-        url: '/docs',
-        active: 'nested-url',
-      },
-      {
-        text: '题库刷题 (137题)',
-        url: '/practice',
-        active: 'nested-url',
-      },
+      {text:'复习首页', url:'/', active:'url'},
+      {text:'章节复习', url:'/docs', active:'nested-url'},
+      {text:'专项练习', url:'/practice', active:'nested-url'},
+      {text:'公式速查', url:'/formulas', active:'nested-url'},
+      {text:'错题本', url:'/mistakes', active:'nested-url'},
     ],
   };
 }

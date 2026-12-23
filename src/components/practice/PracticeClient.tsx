@@ -1,661 +1,73 @@
 'use client';
-
-import { useState, useEffect, useMemo } from 'react';
+import {useEffect,useState} from 'react';
 import Link from 'next/link';
-import {
-  CheckCircle2,
-  XCircle,
-  Bookmark,
-  Eye,
-  EyeOff,
-  Shuffle,
-  ChevronLeft,
-  ChevronRight,
-  RotateCcw,
-  BookOpen,
-  Star,
-} from 'lucide-react';
-import questionsData from '@/data/questions.json';
-import { MathText } from '@/components/MathText';
+import {useSearchParams} from 'next/navigation';
+import {MathText} from '@/components/MathText';
+import {questions,names,byId,core,topicFor,duration,sample,type Question} from '@/lib/review';
+import {useProgress,useClock,needsReview,assess,submitMock,type Round,type Grade} from '@/lib/progress';
 
-export interface QuestionItem {
-  id: string;
-  chapter: number;
-  number: number;
-  title: string;
-  section: string;
-  stars: number;
-  type: 'choice' | 'fill' | 'solve';
-  prompt: string;
-  options: { label: string; text: string }[];
-  answer: string | null;
-  solution: string;
-}
-
-interface ProgressState {
-  mastered: Record<string, boolean>;
-  wrong: Record<string, boolean>;
-  bookmarked: Record<string, boolean>;
-  choiceAnswers: Record<string, string>;
-}
-
-const STORAGE_KEY = 'na_dgem502_practice_v1';
-
-const CHAPTER_NAMES: Record<number, string> = {
-  1: '第1章 误差',
-  2: '第2章 插值',
-  3: '第3章 逼近',
-  4: '第4章 积分',
-  5: '第5章 直接法',
-  6: '第6章 迭代法',
-  7: '第7章 求根',
-  8: '第8章 特征值',
-  9: '第9章 ODE',
-};
-
-const emptyProgress: ProgressState = {
-  mastered: {},
-  wrong: {},
-  bookmarked: {},
-  choiceAnswers: {},
-};
-
-export function PracticeClient() {
-  const allQuestions = questionsData as QuestionItem[];
-
-  const [chapterFilter, setChapterFilter] = useState<number | 'all'>('all');
-  const [starFilter, setStarFilter] = useState<'all' | '5' | '4+' | '3-'>('all');
-  const [typeFilter, setTypeFilter] = useState<'all' | 'choice' | 'fill' | 'solve'>('all');
-  const [statusFilter, setStatusFilter] = useState<'all' | 'unseen' | 'wrong' | 'mastered' | 'bookmarked'>('all');
-
-  const [currentIdx, setCurrentIdx] = useState(0);
-  const [showSolution, setShowSolution] = useState(false);
-  const [scratchInput, setScratchInput] = useState('');
-  const [progress, setProgress] = useState<ProgressState>(emptyProgress);
-  const [hydrated, setHydrated] = useState(false);
-
-  // Read URL params & localStorage on mount
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        setProgress({ ...emptyProgress, ...JSON.parse(saved) });
-      }
-    } catch {
-      // ignore storage errors
-    }
-
-    const params = new URLSearchParams(window.location.search);
-    const ch = params.get('chapter');
-    if (ch && Number(ch) >= 1 && Number(ch) <= 9) {
-      setChapterFilter(Number(ch));
-    }
-    const st = params.get('stars');
-    if (st === '5') setStarFilter('5');
-
-    setHydrated(true);
-  }, []);
-
-  useEffect(() => {
-    if (!hydrated) return;
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
-    } catch {
-      // ignore
-    }
-  }, [progress, hydrated]);
-
-  const filtered = useMemo(() => {
-    return allQuestions.filter((q) => {
-      if (chapterFilter !== 'all' && q.chapter !== chapterFilter) return false;
-      if (starFilter === '5' && q.stars !== 5) return false;
-      if (starFilter === '4+' && q.stars < 4) return false;
-      if (starFilter === '3-' && q.stars >= 4) return false;
-      if (typeFilter !== 'all' && q.type !== typeFilter) return false;
-      if (statusFilter === 'mastered' && !progress.mastered[q.id]) return false;
-      if (statusFilter === 'wrong' && !progress.wrong[q.id]) return false;
-      if (statusFilter === 'bookmarked' && !progress.bookmarked[q.id]) return false;
-      if (
-        statusFilter === 'unseen' &&
-        (progress.mastered[q.id] || progress.wrong[q.id])
-      ) {
-        return false;
-      }
-      return true;
-    });
-  }, [allQuestions, chapterFilter, starFilter, typeFilter, statusFilter, progress]);
-
-  const safeIdx = Math.min(currentIdx, Math.max(0, filtered.length - 1));
-  const currentQ = filtered[safeIdx];
-
-  const selectQuestion = (idx: number) => {
-    setCurrentIdx(idx);
-    setShowSolution(false);
-    setScratchInput('');
-  };
-
-  const handleChoiceClick = (q: QuestionItem, label: string) => {
-    const isCorrect = label === q.answer;
-    setProgress((prev) => ({
-      ...prev,
-      choiceAnswers: { ...prev.choiceAnswers, [q.id]: label },
-      mastered: isCorrect
-        ? { ...prev.mastered, [q.id]: true }
-        : { ...prev.mastered, [q.id]: false },
-      wrong: !isCorrect
-        ? { ...prev.wrong, [q.id]: true }
-        : { ...prev.wrong, [q.id]: false },
-    }));
-    setShowSolution(true);
-  };
-
-  const toggleMastered = (id: string) => {
-    setProgress((prev) => {
-      const nextVal = !prev.mastered[id];
-      return {
-        ...prev,
-        mastered: { ...prev.mastered, [id]: nextVal },
-        wrong: nextVal ? { ...prev.wrong, [id]: false } : prev.wrong,
-      };
-    });
-  };
-
-  const toggleWrong = (id: string) => {
-    setProgress((prev) => {
-      const nextVal = !prev.wrong[id];
-      return {
-        ...prev,
-        wrong: { ...prev.wrong, [id]: nextVal },
-        mastered: nextVal ? { ...prev.mastered, [id]: false } : prev.mastered,
-      };
-    });
-  };
-
-  const toggleBookmark = (id: string) => {
-    setProgress((prev) => ({
-      ...prev,
-      bookmarked: { ...prev.bookmarked, [id]: !prev.bookmarked[id] },
-    }));
-  };
-
-  const pickRandom = () => {
-    if (filtered.length <= 1) return;
-    const next = Math.floor(Math.random() * filtered.length);
-    selectQuestion(next);
-  };
-
-  const resetProgress = () => {
-    setProgress(emptyProgress);
-    localStorage.removeItem(STORAGE_KEY);
-  };
-
-  const masteredCount = Object.values(progress.mastered).filter(Boolean).length;
-  const wrongCount = Object.values(progress.wrong).filter(Boolean).length;
-  const fiveStarTotal = allQuestions.filter((q) => q.stars === 5).length;
-  const fiveStarMastered = allQuestions.filter(
-    (q) => q.stars === 5 && progress.mastered[q.id]
-  ).length;
-
-  return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-8">
-      {/* Header & Progress */}
-      <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-fd-foreground">
-            数值分析分类题库 · 在线刷题
-          </h1>
-          <p className="mt-1 text-sm text-fd-muted-foreground">
-            共 {allQuestions.length} 题（5★ 必刷 {fiveStarTotal} 题），所有刷题进度自动保存在本地浏览器。
-          </p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={pickRandom}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-fd-border bg-fd-card px-3 py-1.5 text-xs font-medium hover:bg-fd-accent transition-colors"
-          >
-            <Shuffle className="h-3.5 w-3.5" />
-            随机一题
-          </button>
-          <button
-            type="button"
-            onClick={resetProgress}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-fd-border bg-fd-card px-3 py-1.5 text-xs font-medium text-fd-muted-foreground hover:text-red-500 transition-colors"
-          >
-            <RotateCcw className="h-3.5 w-3.5" />
-            重置记录
-          </button>
-        </div>
-      </div>
-
-      {/* Stats cards */}
-      <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <div className="rounded-xl border border-fd-border bg-fd-card p-3.5">
-          <div className="text-xs text-fd-muted-foreground">总掌握进度</div>
-          <div className="mt-1 text-lg font-bold">
-            {masteredCount} <span className="text-xs font-normal text-fd-muted-foreground">/ {allQuestions.length}</span>
-          </div>
-          <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-fd-muted">
-            <div
-              className="h-full bg-emerald-500 transition-all"
-              style={{ width: `${(masteredCount / allQuestions.length) * 100}%` }}
-            />
-          </div>
-        </div>
-        <div className="rounded-xl border border-fd-border bg-fd-card p-3.5">
-          <div className="text-xs text-fd-muted-foreground">5★ 必刷进度</div>
-          <div className="mt-1 text-lg font-bold text-amber-500">
-            {fiveStarMastered} <span className="text-xs font-normal text-fd-muted-foreground">/ {fiveStarTotal}</span>
-          </div>
-          <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-fd-muted">
-            <div
-              className="h-full bg-amber-500 transition-all"
-              style={{ width: `${(fiveStarMastered / fiveStarTotal) * 100}%` }}
-            />
-          </div>
-        </div>
-        <div className="rounded-xl border border-fd-border bg-fd-card p-3.5">
-          <div className="text-xs text-fd-muted-foreground">错题本</div>
-          <div className="mt-1 text-lg font-bold text-red-500">{wrongCount} 题</div>
-          <button
-            type="button"
-            onClick={() => {
-              setStatusFilter(statusFilter === 'wrong' ? 'all' : 'wrong');
-              selectQuestion(0);
-            }}
-            className="mt-1 text-xs text-fd-primary hover:underline"
-          >
-            {statusFilter === 'wrong' ? '查看全部题目' : '只刷错题本 →'}
-          </button>
-        </div>
-        <div className="rounded-xl border border-fd-border bg-fd-card p-3.5">
-          <div className="text-xs text-fd-muted-foreground">当前筛选结果</div>
-          <div className="mt-1 text-lg font-bold">{filtered.length} 题</div>
-          <div className="mt-1 text-xs text-fd-muted-foreground">
-            {filtered.length > 0 ? `正在第 ${safeIdx + 1} 题` : '无匹配题目'}
-          </div>
-        </div>
-      </div>
-
-      {/* Filters */}
-      <div className="mb-6 space-y-3 rounded-xl border border-fd-border bg-fd-card p-4">
-        <div className="flex flex-wrap items-center gap-1.5">
-          <span className="mr-1 text-xs font-medium text-fd-muted-foreground">章节：</span>
-          <button
-            type="button"
-            onClick={() => {
-              setChapterFilter('all');
-              selectQuestion(0);
-            }}
-            className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
-              chapterFilter === 'all'
-                ? 'bg-fd-primary text-fd-primary-foreground'
-                : 'bg-fd-muted/60 text-fd-muted-foreground hover:text-fd-foreground'
-            }`}
-          >
-            全部
-          </button>
-          {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((ch) => (
-            <button
-              key={ch}
-              type="button"
-              onClick={() => {
-                setChapterFilter(ch);
-                selectQuestion(0);
-              }}
-              className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
-                chapterFilter === ch
-                  ? 'bg-fd-primary text-fd-primary-foreground'
-                  : 'bg-fd-muted/60 text-fd-muted-foreground hover:text-fd-foreground'
-              }`}
-            >
-              {CHAPTER_NAMES[ch]}
-            </button>
-          ))}
-        </div>
-
-        <div className="flex flex-wrap items-center gap-4 pt-1 border-t border-fd-border/60 text-xs">
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-fd-muted-foreground font-medium">星级：</span>
-            {([
-              ['all', '全部'],
-              ['5', '5★ 必刷'],
-              ['4+', '4★+ 核心'],
-              ['3-', '3★ 及以下'],
-            ] as const).map(([val, label]) => (
-              <button
-                key={val}
-                type="button"
-                onClick={() => {
-                  setStarFilter(val);
-                  selectQuestion(0);
-                }}
-                className={`rounded-md px-2 py-1 font-medium transition-colors ${
-                  starFilter === val
-                    ? 'bg-amber-500/20 text-amber-600 dark:text-amber-400 border border-amber-500/40'
-                    : 'text-fd-muted-foreground hover:bg-fd-muted'
-                }`}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-fd-muted-foreground font-medium">题型：</span>
-            {([
-              ['all', '全部'],
-              ['choice', '选择'],
-              ['fill', '填空'],
-              ['solve', '计算/证明'],
-            ] as const).map(([val, label]) => (
-              <button
-                key={val}
-                type="button"
-                onClick={() => {
-                  setTypeFilter(val);
-                  selectQuestion(0);
-                }}
-                className={`rounded-md px-2 py-1 font-medium transition-colors ${
-                  typeFilter === val
-                    ? 'bg-fd-primary/15 text-fd-primary border border-fd-primary/30'
-                    : 'text-fd-muted-foreground hover:bg-fd-muted'
-                }`}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-fd-muted-foreground font-medium">状态：</span>
-            {([
-              ['all', '全部'],
-              ['unseen', '未做'],
-              ['wrong', '错题本'],
-              ['mastered', '已掌握'],
-              ['bookmarked', '收藏'],
-            ] as const).map(([val, label]) => (
-              <button
-                key={val}
-                type="button"
-                onClick={() => {
-                  setStatusFilter(val);
-                  selectQuestion(0);
-                }}
-                className={`rounded-md px-2 py-1 font-medium transition-colors ${
-                  statusFilter === val
-                    ? 'bg-fd-primary/15 text-fd-primary border border-fd-primary/30'
-                    : 'text-fd-muted-foreground hover:bg-fd-muted'
-                }`}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* Main layout: Question card + Navigator */}
-      {filtered.length === 0 ? (
-        <div className="rounded-xl border border-fd-border bg-fd-card p-12 text-center">
-          <p className="text-sm text-fd-muted-foreground">当前筛选条件下没有题目。</p>
-          <button
-            type="button"
-            onClick={() => {
-              setChapterFilter('all');
-              setStarFilter('all');
-              setTypeFilter('all');
-              setStatusFilter('all');
-            }}
-            className="mt-3 rounded-lg bg-fd-primary px-4 py-2 text-xs font-semibold text-fd-primary-foreground"
-          >
-            重置筛选条件
-          </button>
-        </div>
-      ) : (
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-4">
-          {/* Question Card */}
-          <div className="lg:col-span-3 space-y-4">
-            <div className="rounded-xl border border-fd-border bg-fd-card p-6 shadow-sm">
-              {/* Top Meta */}
-              <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-fd-border pb-3">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="rounded-md bg-fd-primary/10 px-2.5 py-0.5 text-xs font-bold text-fd-primary">
-                    题 {currentQ.id}
-                  </span>
-                  <span className="inline-flex items-center gap-0.5 rounded-md bg-amber-500/15 px-2 py-0.5 text-xs font-semibold text-amber-600 dark:text-amber-400">
-                    {'★'.repeat(currentQ.stars)}
-                    {'☆'.repeat(5 - currentQ.stars)}
-                  </span>
-                  <span className="rounded-md border border-fd-border px-2 py-0.5 text-xs text-fd-muted-foreground">
-                    {currentQ.type === 'choice'
-                      ? '选择题'
-                      : currentQ.type === 'fill'
-                      ? '填空题'
-                      : '计算 / 证明'}
-                  </span>
-                  {currentQ.section && (
-                    <span className="text-xs text-fd-muted-foreground">
-                      {currentQ.section}
-                    </span>
-                  )}
-                </div>
-
-                <div className="flex items-center gap-2">
-                  <Link
-                    href={`/docs/ch0${currentQ.chapter}`}
-                    className="inline-flex items-center gap-1 text-xs text-fd-muted-foreground hover:text-fd-primary transition-colors"
-                  >
-                    <BookOpen className="h-3.5 w-3.5" />
-                    第 {currentQ.chapter} 章讲义
-                  </Link>
-                  <button
-                    type="button"
-                    onClick={() => toggleBookmark(currentQ.id)}
-                    className={`rounded-md p-1.5 transition-colors ${
-                      progress.bookmarked[currentQ.id]
-                        ? 'text-amber-500 bg-amber-500/10'
-                        : 'text-fd-muted-foreground hover:bg-fd-muted'
-                    }`}
-                    title="收藏本题"
-                  >
-                    <Bookmark className="h-4 w-4" />
-                  </button>
-                </div>
-              </div>
-
-              {/* Title & Prompt */}
-              <h2 className="mb-3 text-lg font-semibold text-fd-foreground">
-                {currentQ.title}
-              </h2>
-
-              <div className="text-sm text-fd-foreground/95">
-                <MathText text={currentQ.prompt} />
-              </div>
-
-              {/* Interactive Choice Options */}
-              {currentQ.type === 'choice' && currentQ.options.length > 0 && (
-                <div className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                  {currentQ.options.map((opt) => {
-                    const userPicked = progress.choiceAnswers[currentQ.id];
-                    const isPicked = userPicked === opt.label;
-                    const isCorrect = currentQ.answer === opt.label;
-                    const revealed = Boolean(userPicked) || showSolution;
-
-                    let cardCls =
-                      'border-fd-border bg-fd-background hover:border-fd-primary/60 hover:bg-fd-accent/40';
-                    if (revealed) {
-                      if (isCorrect) {
-                        cardCls =
-                          'border-emerald-500 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300';
-                      } else if (isPicked && !isCorrect) {
-                        cardCls =
-                          'border-red-500 bg-red-500/10 text-red-700 dark:text-red-300';
-                      }
-                    }
-
-                    return (
-                      <button
-                        key={opt.label}
-                        type="button"
-                        onClick={() => handleChoiceClick(currentQ, opt.label)}
-                        className={`flex items-start gap-2.5 rounded-lg border p-3 text-left text-sm transition-all ${cardCls}`}
-                      >
-                        <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-current text-xs font-bold">
-                          {opt.label}
-                        </span>
-                        <MathText text={opt.text} className="text-sm" />
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
-
-              {/* Scratchpad for fill/solve */}
-              {currentQ.type !== 'choice' && (
-                <div className="mt-5">
-                  <textarea
-                    value={scratchInput}
-                    onChange={(e) => setScratchInput(e.target.value)}
-                    placeholder="可在此草稿框记录你的推导思路或答案，再点击下方核对参考解答..."
-                    rows={3}
-                    className="w-full rounded-lg border border-fd-border bg-fd-background p-3 text-sm text-fd-foreground placeholder:text-fd-muted-foreground focus:outline-none focus:ring-2 focus:ring-fd-primary/30"
-                  />
-                </div>
-              )}
-
-              {/* Action Bar */}
-              <div className="mt-5 flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-fd-border">
-                <div className="flex flex-wrap items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setShowSolution((v) => !v)}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-fd-primary px-3.5 py-2 text-xs font-semibold text-fd-primary-foreground hover:opacity-90 transition-opacity"
-                  >
-                    {showSolution ? (
-                      <>
-                        <EyeOff className="h-3.5 w-3.5" />
-                        隐藏参考解答
-                      </>
-                    ) : (
-                      <>
-                        <Eye className="h-3.5 w-3.5" />
-                        查看参考解答
-                      </>
-                    )}
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => toggleMastered(currentQ.id)}
-                    className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-medium transition-colors ${
-                      progress.mastered[currentQ.id]
-                        ? 'border-emerald-500 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
-                        : 'border-fd-border bg-fd-background text-fd-foreground hover:bg-fd-muted'
-                    }`}
-                  >
-                    <CheckCircle2 className="h-3.5 w-3.5" />
-                    {progress.mastered[currentQ.id] ? '已掌握' : '标记掌握'}
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => toggleWrong(currentQ.id)}
-                    className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-medium transition-colors ${
-                      progress.wrong[currentQ.id]
-                        ? 'border-red-500 bg-red-500/15 text-red-600 dark:text-red-400'
-                        : 'border-fd-border bg-fd-background text-fd-foreground hover:bg-fd-muted'
-                    }`}
-                  >
-                    <XCircle className="h-3.5 w-3.5" />
-                    {progress.wrong[currentQ.id] ? '已在错题本' : '加入错题本'}
-                  </button>
-                </div>
-
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    disabled={safeIdx <= 0}
-                    onClick={() => selectQuestion(safeIdx - 1)}
-                    className="inline-flex items-center gap-1 rounded-lg border border-fd-border bg-fd-background px-3 py-2 text-xs font-medium disabled:opacity-40 hover:bg-fd-muted transition-colors"
-                  >
-                    <ChevronLeft className="h-3.5 w-3.5" />
-                    上一题
-                  </button>
-                  <button
-                    type="button"
-                    disabled={safeIdx >= filtered.length - 1}
-                    onClick={() => selectQuestion(safeIdx + 1)}
-                    className="inline-flex items-center gap-1 rounded-lg border border-fd-border bg-fd-background px-3 py-2 text-xs font-medium disabled:opacity-40 hover:bg-fd-muted transition-colors"
-                  >
-                    下一题
-                    <ChevronRight className="h-3.5 w-3.5" />
-                  </button>
-                </div>
-              </div>
-
-              {/* Solution Drawer */}
-              {showSolution && (
-                <div className="mt-5 rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-4">
-                  <div className="mb-2 flex items-center gap-2 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
-                    <Star className="h-3.5 w-3.5" />
-                    参考解答
-                    {currentQ.answer && (
-                      <span className="rounded bg-emerald-500/20 px-1.5 py-0.5">
-                        正确答案：{currentQ.answer}
-                      </span>
-                    )}
-                  </div>
-                  <div className="text-sm text-fd-foreground/95">
-                    <MathText text={currentQ.solution} />
-                  </div>
-                </div>
-              )}
-            </div>
-          </div>
-
-          {/* Question Navigator Sidebar */}
-          <div className="rounded-xl border border-fd-border bg-fd-card p-4 h-fit">
-            <div className="mb-3 flex items-center justify-between text-xs font-semibold">
-              <span>题目导航 ({filtered.length})</span>
-              <span className="text-fd-muted-foreground">
-                {safeIdx + 1} / {filtered.length}
-              </span>
-            </div>
-            <div className="grid grid-cols-5 gap-1.5 max-h-[420px] overflow-y-auto p-1">
-              {filtered.map((q, idx) => {
-                const isCurrent = idx === safeIdx;
-                const isMastered = progress.mastered[q.id];
-                const isWrong = progress.wrong[q.id];
-
-                let btnCls = 'border-fd-border bg-fd-background text-fd-foreground hover:bg-fd-muted';
-                if (isMastered) {
-                  btnCls = 'border-emerald-600/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400';
-                } else if (isWrong) {
-                  btnCls = 'border-red-600/40 bg-red-500/10 text-red-700 dark:text-red-400';
-                }
-                if (isCurrent) {
-                  btnCls += ' ring-2 ring-fd-primary ring-offset-1 ring-offset-fd-card font-bold';
-                }
-
-                return (
-                  <button
-                    key={q.id}
-                    type="button"
-                    onClick={() => selectQuestion(idx)}
-                    aria-label={`题 ${q.id} ${q.title}`}
-                    className={`rounded-md border py-1.5 text-[11px] font-mono transition-all ${btnCls}`}
-                  >
-                    {q.id}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      )}
-    </div>
-  );
+export function PracticeClient(){const params=useSearchParams();return <Practice key={params.toString()} query={params.toString()}/>}
+const types:Record<string,string>={choice:'选择',fill:'填空',solve:'计算 / 证明'};
+function Practice({query}:{query:string}){
+ const params=new URLSearchParams(query);const {data,save,ready,failed}=useProgress();const now=useClock();
+ const [chapter,setChapter]=useState(params.get('chapter')||'');const [star,setStar]=useState(params.get('stars')||'');const [type,setType]=useState('');const [status,setStatus]=useState('');
+ const [active,setActive]=useState(params.has('resume'));const [summary,setSummary]=useState<Round>();
+ const [mock,setMock]=useState(params.has('mock'));
+ const [subset,setSubset]=useState(params.get('ids')?.split(','));
+ // Freeze the current round by question ID, even if the status filter changes.
+ const round=active?data.round:undefined;
+ const seconds=round?.deadline&&now?Math.max(0,Math.ceil((round.deadline-now)/1000)):undefined;
+ const testing=!!round?.deadline&&!round.submitted&&seconds!==0;
+ function update(r:Round){save({...data,round:r})}
+ useEffect(()=>{if(round?.deadline&&!round.submitted&&seconds===0)save(submitMock(data,round))},[seconds,round]);
+ function start(list:Question[],timed=false){
+ if(!list.length)return;
+ if(data.round&&!window.confirm('开始新练习将替换上次未结束的题单和草稿，已记录的评价与收藏会保留。继续吗？'))return;
+ update({ids:list.map(q=>q.id),index:0,deadline:timed?Date.now()+duration:undefined,grades:{},draft:{},shown:{}});setActive(true);setSummary(undefined);window.scrollTo(0,0);
+ }
+ function menu(){setActive(false);setSummary(undefined);setMock(false);setSubset(undefined);window.scrollTo(0,0)}
+ const filtered = questions.filter(q => {
+   if (subset && !subset.includes(q.id)) return false;
+   if (chapter && q.chapter !== Number(chapter)) return false;
+   if (star === '4+' && q.stars < 4) return false;
+   if (star === '3-' && q.stars > 3) return false;
+   if (Number(star) && q.stars !== Number(star)) return false;
+   if (type && q.type !== type) return false;
+   if (status === '未做') return !data.grades[q.id];
+   if (status === '收藏') return data.bookmarked[q.id];
+   if (status === '错题') return needsReview(data.grades[q.id]);
+   return !status || data.grades[q.id] === status;
+ });
+ if(!ready)return <main className="review-shell">读取练习记录…</main>;
+ const warning=failed&&<p role="alert">本地存储不可用，离开页面可能丢失本次进度。</p>;
+ if(summary){const retry=summary.ids.filter(id=>!summary.grades[id]||needsReview(summary.grades[id]));return <main className="review-shell compact">{warning}<h1>本轮回顾</h1><p>共 {summary.ids.length} 题，独立完成 {summary.ids.length-retry.length} 题，待巩固或未评价 {retry.length} 题。</p><div className="actions my-6">{retry.length>0&&<button className="primary" onClick={()=>start(retry.map(id=>byId[id]))}>重练剩余题目</button>}<button className="secondary" onClick={menu}>选择新练习</button><Link href="/">返回计划</Link></div>{summary.ids.map(id=><div className="mistake" key={id}><Link href={topicFor[id].href}>{id}　{byId[id].title} ↗</Link><small>{summary.grades[id]||'未评价'}</small></div>)}</main>}
+ if(!round)return <main className="review-shell compact">{warning}<h1>专项练习</h1><p>练习记录保存在当前浏览器。选择题自动判分，填空、计算与证明题请对照解析自评。</p>
+ {data.round&&<button className="secondary my-4" onClick={()=>setActive(true)}>继续上次{data.round.deadline?'自测':'练习'} · 第 {data.round.index+1} / {data.round.ids.length} 题 →</button>}
+ <section className="paper mt-6"><h2>{mock?'90 分钟限时自测':subset?'本组练习':'自定义练习'}</h2>
+ {mock?<><p>从每章五星题中随机抽取 1 题，共 9 题。开始后计时，离开页面也不停表。交卷或到时后可查看答案并自评。</p><button className="primary mt-4" onClick={()=>start(names.map((_,i)=>sample(core.filter(q=>q.chapter===i+1),1)[0]),true)}>开始计时</button></>:<>
+ {!subset&&<div className="filters">{[
+ ['章节',chapter,setChapter,names.map((name,i)=>[String(i+1),`${i+1} ${name}`])],['星级',star,setStar,[['5','五星必刷'],['4+','四星及以上'],['3-','三星及以下']]],['题型',type,setType,Object.entries(types)],['状态',status,setStatus,['未做','错题','待巩固','独立完成','已掌握','收藏'].map(v=>[v,v])]
+ ].map(([label,value,set,options])=><label key={String(label)}>{String(label)}<select value={String(value)} onChange={e=>(set as (v:string)=>void)(e.target.value)}><option value="">全部</option>{(options as string[][]).map(([v,text])=><option key={v} value={v}>{text}</option>)}</select></label>)}</div>}
+ {subset&&<p>{filtered.map(q=>q.id).join('　')}</p>}
+ <div className="actions mt-5"><button disabled={!filtered.length} className="primary" onClick={()=>start(filtered)}>{filtered.length?`开始练习 · ${filtered.length} 题`:'没有匹配的题目'}</button><button disabled={!filtered.length} className="secondary" onClick={()=>start(sample(filtered,5))}>随机抽 {Math.min(5,filtered.length)} 题</button></div></>}
+ {(subset||mock)&&<button className="mt-5" onClick={menu}>← 自定义练习</button>}</section>
+ <div className="actions"><Link className="secondary" href="/practice?stars=5">五星必刷 · {core.length}</Link><Link className="secondary" href="/mistakes">错题重练</Link><Link className="secondary" href="/practice?mock=1">90 分钟自测</Link></div></main>;
+ const r=round;const {ids,index}=r;const id=ids[index];const q=byId[id];const topic=topicFor[id];const draft=r.draft[id]||'';const shown=!testing&&(r.submitted||r.shown[id]);
+ function go(i:number){update({...r,index:i});window.scrollTo(0,0)}
+ function grade(value:Grade,answer=draft){
+ const result = r.grades[id] ? value : assess(data.grades[id], value);
+ save({...data,grades:{...data.grades,[id]:result},round:{...r,grades:{...r.grades,[id]:result},shown:{...r.shown,[id]:true},draft:{...r.draft,[id]:answer}}})
+ }
+ function answer(value:string){if(q.type==='choice'&&!testing)grade(q.answer===value?'独立完成':'不会做',value);else update({...r,draft:{...r.draft,[id]:value}})}
+ function submit(){if(!confirm('交卷后不能修改答案，确定交卷吗？'))return;
+ save(submitMock(data,r));window.scrollTo(0,0)}
+ function finish(){if(ids.some(k=>!r.grades[k])&&!confirm('还有未评价的题，结束后将清除本轮草稿。确定结束吗？'))return;
+ save({...data,round:undefined});setSummary(r);setActive(false);window.scrollTo(0,0)}
+ return <main className="review-shell compact">{warning}<div className="exam-line"><button onClick={menu}>{testing?'← 返回（计时继续）':'← 暂停并返回'}</button><strong>{testing&&seconds!==undefined?`剩余 ${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,'0')}`:r.submitted?'已交卷 · 核对答案':'专注练习'}　{index+1} / {ids.length}</strong><button onClick={()=>save({...data,bookmarked:{...data.bookmarked,[id]:!data.bookmarked[id]}})}>{data.bookmarked[id]?'★ 已收藏':'☆ 收藏'}</button></div>
+ <article className="paper question" key={id}><small>{types[q.type]}　·　{q.stars} ★　·　第 {q.chapter} 章</small><h2>{id}　{q.title}</h2><MathText text={q.prompt}/>
+ {q.type==='choice'?<div className="choices">{q.options.map(o=><button disabled={!!shown} key={o.label} aria-pressed={draft===o.label} onClick={()=>answer(o.label)}>{o.label}<MathText text={o.text}/></button>)}</div>:<textarea aria-label="我的草稿" placeholder="在这里写下关键步骤或答案，也可以在纸上作答。" value={draft} readOnly={!!r.submitted} onChange={e=>answer(e.target.value)}/>}
+ {!testing&&(!shown?<button className="secondary" onClick={()=>update({...r,shown:{...r.shown,[id]:true}})}>查看参考解答</button>:<section className="solution"><h3>{q.answer?`${draft?draft===q.answer?'回答正确':'回答错误':'未作答'} · 正确答案 ${q.answer}`:'参考解答'}</h3><MathText text={q.solution}/><Link className="block my-5" href={topic.href}>回看讲义 · {topic.key} {topic.title} ↗</Link>
+ <div className="actions">{(['不会做','待巩固','独立完成'] as const).map(g=><button className="secondary" key={g} disabled={(g==='独立完成'&&!!q.answer&&draft!==q.answer)||r.grades[id]===g||(g==='独立完成'&&r.grades[id]==='已掌握')} aria-pressed={r.grades[id]===g||(g==='独立完成'&&r.grades[id]==='已掌握')} onClick={()=>grade(g)}>{g==='独立完成'&&r.grades[id]==='已掌握'?'已掌握':g}</button>)}</div></section>)}
+ </article><div className="actions"><button className="secondary" disabled={!index} onClick={()=>go(index-1)}>上一题</button>{index<ids.length-1&&<button className="primary" onClick={()=>go(index+1)}>下一题 →</button>}<button className="secondary ml-auto" onClick={testing?submit:finish}>{testing?'交卷':'结束并回顾'}</button></div>
+ <details className="mt-6"><summary>题目导航 · {testing?'已填写':'已评价'} {Object.values(testing?r.draft:r.grades).filter(Boolean).length} / {ids.length}</summary><div className="actions mt-3">{ids.map((k,i)=><button className="secondary" aria-pressed={index===i} key={k} onClick={()=>go(i)}>{k} {testing?r.draft[k]?'✓':'':r.grades[k]}</button>)}</div></details></main>
 }
