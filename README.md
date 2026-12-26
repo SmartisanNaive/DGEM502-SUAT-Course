@@ -92,5 +92,5 @@
 
 - **框架与文档**：[Next.js](https://nextjs.org)、[React](https://react.dev)、[Fumadocs](https://fumadocs.dev)、[Tailwind CSS](https://tailwindcss.com)
 - **数学排版与交互绘图**：[KaTeX](https://katex.org)、[Mafs](https://mafs.dev)、[MathBox](https://github.com/unconed/mathbox)、[Three.js](https://threejs.org)
-- **图标与界面组件**：[Lucide](https://lucide.dev)、`@meowsora/bloub-react`
+- **图标与界面组件**：[Lucide](https://lucide.dev)
 - **静态托管与部署**：[Cloudflare Workers](https://workers.cloudflare.com)
