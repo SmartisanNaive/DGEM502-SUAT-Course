@@ -35,6 +35,13 @@ const contributors: Contributor[] = [
     homepageLabel: 'github.com/SmartisanNaive',
     summary: '站点前端以及数值演示绘图设计。',
   },
+  {
+    name: 'Sunnyglow',
+    role: '重点资料支持',
+    avatar: '/avatars/sunnyglow.jpg',
+    email: 'hilljump2025@gmail.com',
+    summary: '提供课堂讲授与期末复习重点题目参考。',
+  },
 ];
 
 export default function AboutPage() {

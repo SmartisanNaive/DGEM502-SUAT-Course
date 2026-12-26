@@ -82,6 +82,7 @@
 
 - **Long Fei** — 课程讲义整理、期末重点题分析与题库解析编写
 - **Baice**（[@SmartisanNaive](https://github.com/SmartisanNaive)）— 站点前端设计与交互式数值演示开发
+- **Sunnyglow** — 提供课堂讲授与期末重点题目参考
 
 ---
 
