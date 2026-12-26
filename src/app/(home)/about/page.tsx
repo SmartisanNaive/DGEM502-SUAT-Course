@@ -1,10 +1,12 @@
 import type { Metadata } from 'next';
-import { ExternalLink, Globe, Mail } from 'lucide-react';
+import { Code2, ExternalLink, Globe, Mail } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: '关于',
-  description: '关于数值分析 DGEM502 期末复习站的内容与前端制作团队。',
+  description: '关于数值分析 DGEM502 期末复习站的内容、前端制作团队与开源仓库。',
 };
+
+const repoUrl = 'https://github.com/SmartisanNaive/DGEM502-SUAT-Course';
 
 interface Contributor {
   name: string;
@@ -98,6 +100,39 @@ export default function AboutPage() {
             </article>
           ))}
         </div>
+      </section>
+
+      <section aria-labelledby="opensource-heading" className="mt-10">
+        <div className="section-heading">
+          <h2 id="opensource-heading">开源仓库</h2>
+        </div>
+
+        <article className="paper !mb-0 flex flex-col gap-4">
+          <p className="text-sm leading-relaxed text-fd-muted-foreground">
+            本站的讲义内容、习题库与交互演示代码均开源托管于 GitHub，欢迎查阅源码、参与勘误或提出改进建议。
+          </p>
+          <div className="actions border-t border-fd-border pt-4">
+            <a
+              href={repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-fd-primary"
+            >
+              <Code2 size={15} className="shrink-0" />
+              <span>github.com/SmartisanNaive/DGEM502-SUAT-Course</span>
+              <ExternalLink size={13} className="shrink-0 opacity-75" />
+            </a>
+            <a
+              href={`${repoUrl}/issues`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-fd-primary"
+            >
+              <span>问题反馈与勘误 (Issues)</span>
+              <ExternalLink size={13} className="shrink-0 opacity-75" />
+            </a>
+          </div>
+        </article>
       </section>
     </main>
   );

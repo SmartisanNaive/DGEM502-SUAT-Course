@@ -39,7 +39,7 @@ export function DiffStepTradeoffPlot() {
   return (
     <DemoCard
       title="数值微分的步长矛盾：为什么 h 不是越小越好？"
-      description="在约 7 位有效数字（ε ≈ 10⁻⁷）下估计 sin(x) 在 x₀ = 1 处的导数。右边是截断误差主导，左边是“相近数相减 ÷ 小步长 h”导致的舍入爆炸。"
+      description="在约 7 位有效数字（ε ≈ 10⁻⁷）下估计 sin(x) 在 x₀ = 1 处的导数。右侧由截断误差主导，左侧为相近数相减除以极小步长 h 所引发的舍入误差急剧放大。"
       onReset={() => setSelected(5)}
       controls={
         <>

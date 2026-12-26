@@ -53,8 +53,8 @@ export function MultipleRootPlot() {
       title={mode === 'multiplicity' ? 'Newton 法为什么在重根处变慢？' : '不动点迭代蛛网图：导数 |φ′| 决定螺旋往里还是往外'}
       description={
         mode === 'multiplicity'
-          ? '真根都在 x* = 1。切换重数 m = 1, 2, 3 并拖动橙点 x₀：重根越重，曲线在根附近贴着 x 轴越平，切线只往前迈大约 1/m 的步子。'
-          : '拖动斜率 k = φ′(x*)：|k| < 1 时在 y = x 和 y = φ(x) 之间向交点收缩；|k| > 1 时越跳越远。'
+          ? '真根都在 x* = 1。切换重数 m = 1, 2, 3 并拖动橙点 x₀：重根越重，曲线在根附近贴着 x 轴越平，切线步长仅约为真实距离的 1/m。'
+          : '拖动斜率 k = φ′(x*)：|k| < 1 时在 y = x 和 y = φ(x) 之间向交点收缩；|k| > 1 时迭代逐步发散。'
       }
       onReset={() => {
         setMode('multiplicity');

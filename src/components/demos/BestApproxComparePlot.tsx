@@ -82,7 +82,7 @@ export function BestApproxComparePlot() {
             <DemoStat label="最佳平方逼近 p₂(x) = x − 1/6">
               ‖e‖₂ = 0.0745（端点误差 0.1667）
             </DemoStat>
-            <DemoStat label="几何规律">一致削平峰尖，平方兼顾全体</DemoStat>
+            <DemoStat label="几何规律">一致逼近压低最大偏差，平方逼近最小化均方误差</DemoStat>
           </>
         )
       }

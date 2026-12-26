@@ -30,7 +30,7 @@ export function LagrangeBasisPlot() {
 
   return (
     <DemoCard
-      title="Lagrange 基函数：为什么像“开关”？"
+      title="Lagrange 基函数的局部性质 lᵢ(xⱼ) = δᵢⱼ"
       description="节点 x₀ = −1, x₁ = 0.2, x₂ = 1。每个基函数 lᵢ(x) 在自己节点处等于 1，在其余节点处全为 0，加权求和即可穿过所有样本点。"
       onReset={() => {
         setFocus('all');
@@ -61,7 +61,7 @@ export function LagrangeBasisPlot() {
       }
       stats={
         <>
-          <DemoStat label="开关性质">lᵢ(xᵢ) = 1，lᵢ(xⱼ) = 0 (j ≠ i)</DemoStat>
+          <DemoStat label="基函数性质">lᵢ(xᵢ) = 1，lᵢ(xⱼ) = 0 (j ≠ i)</DemoStat>
           <DemoStat label="基函数之和" tone="primary">l₀(x) + l₁(x) + l₂(x) ≡ 1</DemoStat>
           <DemoStat label="示例节点值">f = (0.6, 1.1, −0.3)</DemoStat>
         </>

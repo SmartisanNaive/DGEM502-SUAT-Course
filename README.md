@@ -82,3 +82,14 @@
 
 - **Long Fei** — 课程讲义整理、期末重点题分析与题库解析编写
 - **Baice**（[@SmartisanNaive](https://github.com/SmartisanNaive)）— 站点前端设计与交互式数值演示开发
+
+---
+
+## 致谢
+
+本站的构建与交互实现得益于以下开源项目与平台：
+
+- **框架与文档**：[Next.js](https://nextjs.org)、[React](https://react.dev)、[Fumadocs](https://fumadocs.dev)、[Tailwind CSS](https://tailwindcss.com)
+- **数学排版与交互绘图**：[KaTeX](https://katex.org)、[Mafs](https://mafs.dev)、[MathBox](https://github.com/unconed/mathbox)、[Three.js](https://threejs.org)
+- **图标与界面组件**：[Lucide](https://lucide.dev)、`@meowsora/bloub-react`
+- **静态托管与部署**：[Cloudflare Workers](https://workers.cloudflare.com)

@@ -55,7 +55,7 @@ export function PiecewiseLinearPlot() {
   return (
     <DemoCard
       title="分段线性插值 vs 全局高次插值：切碎区间为什么稳？"
-      description="等距增加节点时，全局高次多项式可能在两端剧烈甩尾，但分段折线始终老老实实贴着原曲线收敛（误差 ∝ h²）。"
+      description="等距增加节点时，全局高次多项式可能在区间端点处剧烈振荡，而分段线性插值能稳定收敛于原函数（误差 ∝ h²）。"
       onReset={() => {
         setSegments(8);
         setShowGlobal(true);
