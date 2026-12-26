@@ -1,7 +1,8 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { Coordinates, Line, Mafs, Plot, Point, Theme } from 'mafs';
+import { Line, Plot, Point, Theme } from 'mafs';
+import { paddedRange, PlotFrame } from './PlotFrame';
 import { DemoCard, DemoStat, DemoToggle } from './DemoCard';
 
 function lagrangeEval(xs: number[], ys: number[], x: number) {
@@ -27,9 +28,10 @@ export function PiecewiseLinearPlot() {
 
   const f = (x: number) => (fnType === 'runge' ? 1 / (1 + 25 * x * x) : Math.sin(Math.PI * x));
 
-  const { xs, ys, pwMax, globalMax } = useMemo(() => {
+  const { xs, ys, pwMax, globalMax, range } = useMemo(() => {
     const nodes = Array.from({ length: segments + 1 }, (_, i) => -1 + (2 * i) / segments);
     const vals = nodes.map(f);
+    let low = 0, high = 0;
     let mPw = 0;
     let mGl = 0;
     for (let k = 0; k <= 300; k++) {
@@ -40,10 +42,13 @@ export function PiecewiseLinearPlot() {
       const t = (x - nodes[idx]) / (nodes[idx + 1] - nodes[idx]);
       const pw = vals[idx] * (1 - t) + vals[idx + 1] * t;
       mPw = Math.max(mPw, Math.abs(fx - pw));
-      mGl = Math.max(mGl, Math.abs(fx - lagrangeEval(nodes, vals, x)));
+      const px = lagrangeEval(nodes, vals, x);
+      low = Math.min(low, fx, showGlobal ? px : pw);
+      high = Math.max(high, fx, showGlobal ? px : pw);
+      mGl = Math.max(mGl, Math.abs(fx - px));
     }
-    return { xs: nodes, ys: vals, pwMax: mPw, globalMax: mGl };
-  }, [segments, fnType]);
+    return { xs: nodes, ys: vals, pwMax: mPw, globalMax: mGl, range: paddedRange(low, high) };
+  }, [segments, fnType, showGlobal]);
 
   const h = 2 / segments;
 
@@ -99,12 +104,11 @@ export function PiecewiseLinearPlot() {
         </>
       }
     >
-      <Mafs height={270} viewBox={{ x: [-1.2, 1.2], y: [-0.6, 1.3] }}>
-        <Coordinates.Cartesian />
-        <Plot.OfX y={f} color={Theme.blue} weight={2.4} />
+      <PlotFrame x={[-1.12, 1.12]} y={range} dx={0.5}>
+        <Plot.OfX domain={[-1, 1]} y={f} color={Theme.blue} weight={2.4} />
         {showGlobal && (
           <Plot.OfX
-            y={(x) => (x >= -1.03 && x <= 1.03 ? lagrangeEval(xs, ys, x) : NaN)}
+            domain={[-1, 1]} y={(x) => lagrangeEval(xs, ys, x)}
             color={Theme.red}
             style="dashed"
             weight={1.7}
@@ -123,7 +127,7 @@ export function PiecewiseLinearPlot() {
         {xs.map((x0, i) => (
           <Point key={i} x={x0} y={ys[i]} color={Theme.green} />
         ))}
-      </Mafs>
+      </PlotFrame>
     </DemoCard>
   );
 }

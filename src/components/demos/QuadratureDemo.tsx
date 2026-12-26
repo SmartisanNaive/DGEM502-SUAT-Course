@@ -1,7 +1,8 @@
 'use client';
 
 import { useState, useMemo } from 'react';
-import { Mafs, Coordinates, Plot, Polygon, Theme } from 'mafs';
+import { Plot, Polygon, Theme } from 'mafs';
+import { PlotFrame } from './PlotFrame';
 import { DemoCard, DemoStat, DemoToggle } from './DemoCard';
 
 export function QuadratureDemo() {
@@ -119,8 +120,7 @@ export function QuadratureDemo() {
         </>
       }
     >
-      <Mafs height={290} viewBox={{ x: [-0.3, 3.5], y: [-0.2, 1.6] }}>
-        <Coordinates.Cartesian />
+      <PlotFrame x={[-0.2, 3.38]} y={[-0.24, 1.8]} dx={0.5} dy={0.5}>
         {polygons.map((pts, idx) => (
           <Polygon
             key={idx}
@@ -129,8 +129,8 @@ export function QuadratureDemo() {
             fillOpacity={0.22}
           />
         ))}
-        <Plot.OfX y={(x) => (x >= 0 && x <= Math.PI ? f(x) : NaN)} color={Theme.orange} weight={2.5} />
-      </Mafs>
+        <Plot.OfX domain={[a, b]} y={f} color={Theme.orange} weight={2.5} />
+      </PlotFrame>
     </DemoCard>
   );
 }

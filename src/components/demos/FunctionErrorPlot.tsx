@@ -1,7 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { Coordinates, Line, Mafs, Plot, Point, Polygon, Theme, useMovablePoint } from 'mafs';
+import { Line, Plot, Point, Polygon, Theme, useMovablePoint } from 'mafs';
+import { PlotFrame } from './PlotFrame';
 import { DemoCard, DemoStat, DemoToggle } from './DemoCard';
 
 const FUNCTIONS = {
@@ -41,7 +42,7 @@ export function FunctionErrorPlot() {
   return (
     <DemoCard
       title="函数误差传播：斜率 |f′(x)| 就是误差放大器"
-      description="拖动橙点 x₀ 或调整输入误差 εₓ。蓝色竖条是输入误差 [x₀ ± εₓ]，经过切线反射到纵轴后变成绿色输出误差 [y₀ ± εᵧ]：斜率越陡，输出误差带越宽。"
+      description="拖动橙点 x₀ 或调整输入误差 εₓ。横轴上的蓝色线段是输入误差 [x₀ ± εₓ]，沿切线映射到纵轴，得到绿色输出误差 [y₀ ± εᵧ]：斜率越陡，输出误差带越宽。"
       onReset={() => {
         setFnKey('cubic');
         setEpsX(0.2);
@@ -84,8 +85,7 @@ export function FunctionErrorPlot() {
         </>
       }
     >
-      <Mafs height={270} viewBox={{ x: [-0.35, 2.6], y: [-0.3, 3.3] }}>
-        <Coordinates.Cartesian />
+      <PlotFrame x={[-0.22, 2.7]} y={[-0.4, Math.max(fnKey === 'sqrt' ? 1.95 : 3.4, y0 + epsY + 0.4)]} dx={0.5}>
         <Polygon
           points={[[x0 - epsX, 0], [x0 + epsX, 0], [x0 + epsX, y0 + epsY], [x0 - epsX, y0 + epsY]]}
           color={Theme.blue}
@@ -111,7 +111,7 @@ export function FunctionErrorPlot() {
         <Line.Segment point1={[0, y0]} point2={[x0, y0]} color={Theme.orange} style="dashed" opacity={0.5} />
         <Point x={x0} y={y0} color={Theme.orange} />
         {pt.element}
-      </Mafs>
+      </PlotFrame>
     </DemoCard>
   );
 }

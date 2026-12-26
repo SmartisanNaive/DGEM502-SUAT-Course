@@ -1,7 +1,8 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { Circle, Coordinates, Line, Mafs, Plot, Polygon, Theme, useMovablePoint } from 'mafs';
+import { Circle, Line, Plot, Polygon, Theme, useMovablePoint } from 'mafs';
+import { PlotFrame } from './PlotFrame';
 import { DemoCard, DemoStat, DemoToggle } from './DemoCard';
 
 function cAbs(re: number, im: number) {
@@ -43,7 +44,7 @@ export function OdeStabilityRegionPlot() {
   const [view, setView] = useState<'plane' | 'real'>('plane');
   const probe = useMovablePoint([-1.2, 0.0], {
     constrain: ([x, y]) => [
-      Math.max(-3.1, Math.min(1.8, x)),
+      Math.max(-3.1, Math.min(view === 'real' ? 0.3 : 1.8, x)),
       view === 'real' ? 0 : Math.max(-2.2, Math.min(2.2, y)),
     ],
   });
@@ -100,11 +101,10 @@ export function OdeStabilityRegionPlot() {
       }
     >
       {view === 'plane' ? (
-        <Mafs height={290} viewBox={{ x: [-3.3, 2.2], y: [-2.3, 2.3] }}>
-          <Coordinates.Cartesian />
+        <PlotFrame equal x={[-3.45, 2.3]} y={[-2.5, 2.5]}>
           {/* Left half-plane: Trapezoidal stable region Re(z) < 0 */}
           <Polygon
-            points={[[-4, -3], [0, -3], [0, 3], [-4, 3]]}
+            points={[[-100, -10], [0, -10], [0, 10], [-100, 10]]}
             color={Theme.indigo}
             fillOpacity={0.08}
             strokeOpacity={0}
@@ -123,10 +123,9 @@ export function OdeStabilityRegionPlot() {
             weight={2}
           />
           {probe.element}
-        </Mafs>
+        </PlotFrame>
       ) : (
-        <Mafs height={280} viewBox={{ x: [-3.2, 0.5], y: [-0.15, 2.25] }}>
-          <Coordinates.Cartesian />
+        <PlotFrame x={[-3.4, 0.55]} y={[-0.36, 3.2]} dx={0.5} dy={0.5}>
           <Line.Segment point1={[-3.2, 1]} point2={[0.5, 1]} color={Theme.indigo} style="dashed" weight={1.8} />
           <Line.Segment point1={[-2, 0]} point2={[-2, 1]} color={Theme.indigo} style="dashed" opacity={0.4} />
           <Plot.OfX y={(x) => Math.abs(1 + x)} color={Theme.orange} weight={2.2} />
@@ -134,7 +133,7 @@ export function OdeStabilityRegionPlot() {
           <Plot.OfX y={(x) => (x < 0.9 ? 1 / Math.abs(1 - x) : NaN)} color={Theme.green} weight={2} />
           <Plot.OfX y={(x) => (x < 1.9 ? Math.abs((1 + 0.5 * x) / (1 - 0.5 * x)) : NaN)} color={Theme.red} style="dashed" weight={1.8} />
           {probe.element}
-        </Mafs>
+        </PlotFrame>
       )}
     </DemoCard>
   );

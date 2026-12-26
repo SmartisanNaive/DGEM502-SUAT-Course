@@ -1,7 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { Coordinates, Line, Mafs, Plot, Point, Theme } from 'mafs';
+import { Line, Point, Theme } from 'mafs';
+import { CurveComparison } from './PlotFrame';
 import { DemoCard, DemoStat, DemoToggle } from './DemoCard';
 
 /**
@@ -16,6 +17,8 @@ export function BestApproxComparePlot() {
   const pInf = (x: number) => x - 1 / 8;
   const pL2 = (x: number) => x - 1 / 6;
   const pCustom = (x: number) => x + offset;
+
+  const approximation = mode === 'both' ? pInf : mode === 'linf' ? pCustom : pL2;
 
   const maxErrCustom = Math.max(
     Math.abs(f(0) - pCustom(0)),
@@ -69,7 +72,7 @@ export function BestApproxComparePlot() {
             <DemoStat label="最大误差 ‖f − p‖∞" tone={Math.abs(offset + 0.125) < 0.008 ? 'primary' : 'warn'}>
               {maxErrCustom.toFixed(4)}（最低 0.1250）
             </DemoStat>
-            <DemoStat label="平方误差 ‖f − p‖₂">{l2ErrCustom.toFixed(4)}</DemoStat>
+            <DemoStat label="误差范数 ‖f − p‖₂">{l2ErrCustom.toFixed(4)}</DemoStat>
           </>
         ) : (
           <>
@@ -84,38 +87,18 @@ export function BestApproxComparePlot() {
         )
       }
     >
-      <Mafs height={270} viewBox={{ x: [-0.18, 1.18], y: [-0.28, 1.15] }}>
-        <Coordinates.Cartesian />
-        <Plot.OfX y={(x) => (x >= 0 && x <= 1 ? f(x) : NaN)} color={Theme.blue} weight={2.6} />
-        {mode === 'both' && (
-          <>
-            <Plot.OfX y={(x) => (x >= 0 && x <= 1 ? pInf(x) : NaN)} color={Theme.orange} weight={2.2} />
-            <Plot.OfX y={(x) => (x >= 0 && x <= 1 ? pL2(x) : NaN)} color={Theme.green} style="dashed" weight={2.2} />
-            {[0, 0.5, 1].map((xi) => (
-              <Line.Segment key={xi} point1={[xi, f(xi)]} point2={[xi, pInf(xi)]} color={Theme.orange} />
-            ))}
-          </>
-        )}
-        {mode === 'linf' && (
-          <>
-            <Plot.OfX y={(x) => (x >= 0 && x <= 1 ? pCustom(x) : NaN)} color={Theme.orange} weight={2.3} />
-            {[0, 0.5, 1].map((xi) => (
-              <Line.Segment key={xi} point1={[xi, f(xi)]} point2={[xi, pCustom(xi)]} color={Theme.orange} />
-            ))}
-            {[0, 0.5, 1].map((xi) => (
-              <Point key={`pt-${xi}`} x={xi} y={pCustom(xi)} color={Theme.orange} />
-            ))}
-          </>
-        )}
-        {mode === 'l2' && (
-          <>
-            <Plot.OfX y={(x) => (x >= 0 && x <= 1 ? pL2(x) : NaN)} color={Theme.green} weight={2.4} />
-            {[0, 0.5, 1].map((xi) => (
-              <Line.Segment key={xi} point1={[xi, f(xi)]} point2={[xi, pL2(xi)]} color={Theme.green} />
-            ))}
-          </>
-        )}
-      </Mafs>
+      <CurveComparison domain={[0, 1]} x={[-0.08, 1.08]} y={[-0.34, 1.1]} dx={0.25} dy={0.25}
+        curves={[
+          { label: 'f(x) = x²', fn: f, color: Theme.blue },
+          ...(mode === 'l2' ? [] : [{ label: mode === 'both' ? '一致逼近 x − 1/8' : '直线 x + b', fn: mode === 'both' ? pInf : pCustom, color: Theme.orange }]),
+          ...(mode === 'linf' ? [] : [{ label: '平方逼近 x − 1/6', fn: pL2, color: Theme.green, dashed: true }]),
+        ]}>
+        {[0, 0.5, 1].map(x => (
+          <Line.Segment key={x} point1={[x, f(x)]} point2={[x, approximation(x)]}
+            color={mode === 'l2' ? Theme.green : Theme.orange} />
+        ))}
+        {mode === 'linf' && [0, 0.5, 1].map(x => <Point key={x} x={x} y={pCustom(x)} color={Theme.orange} />)}
+      </CurveComparison>
     </DemoCard>
   );
 }

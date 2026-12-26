@@ -1,7 +1,8 @@
 'use client';
 
 import { Fragment, useState, useMemo } from 'react';
-import { Mafs, Coordinates, Plot, Line, Theme, useMovablePoint } from 'mafs';
+import { Plot, Line, Theme, useMovablePoint } from 'mafs';
+import { PlotFrame } from './PlotFrame';
 import { DemoCard, DemoStat, DemoToggle } from './DemoCard';
 
 function solveLinearSystem(A: number[][], b: number[]): number[] | null {
@@ -115,8 +116,7 @@ export function ApproximationDemo() {
         </>
       }
     >
-      <Mafs height={300} viewBox={{ x: [-3.2, 3.2], y: [-2, 3.5] }}>
-        <Coordinates.Cartesian />
+      <PlotFrame x={[-2.7, 2.7]} y={[-1.8, 3.4]}>
         {coeffs && <Plot.OfX y={evalPoly} color={Theme.blue} weight={2.5} />}
         {coeffs &&
           points.map((pt, idx) => (
@@ -129,7 +129,7 @@ export function ApproximationDemo() {
             />
           ))}
         {points.map((pt, index) => <Fragment key={index}>{pt.element}</Fragment>)}
-      </Mafs>
+      </PlotFrame>
     </DemoCard>
   );
 }

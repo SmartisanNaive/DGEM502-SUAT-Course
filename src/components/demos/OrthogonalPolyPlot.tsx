@@ -1,7 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { Coordinates, Line, Mafs, Plot, Point, Theme } from 'mafs';
+import { Point, Theme } from 'mafs';
+import { CurveComparison, type Curve } from './PlotFrame';
 import { DemoCard, DemoStat, DemoToggle } from './DemoCard';
 
 function evalLegendre(n: number, t: number): number {
@@ -30,7 +31,10 @@ function evalChebyshev(n: number, t: number): number {
   return t1;
 }
 
-const POLY_COLORS = [Theme.indigo, Theme.blue, Theme.green, Theme.orange, Theme.red] as const;
+const inner = Math.sqrt((15 - 2 * Math.sqrt(30)) / 35);
+const outer = Math.sqrt((15 + 2 * Math.sqrt(30)) / 35);
+const LEGENDRE_ZEROS = [[], [0], [-1 / Math.sqrt(3), 1 / Math.sqrt(3)],
+  [-Math.sqrt(3 / 5), 0, Math.sqrt(3 / 5)], [-outer, -inner, inner, outer]];
 
 const LEGENDRE_FORMULAS = [
   'P₀(t) = 1',
@@ -56,19 +60,34 @@ export function OrthogonalPolyPlot() {
   const [family, setFamily] = useState<'chebyshev' | 'legendre'>('chebyshev');
   const [selected, setSelected] = useState(3);
 
-  const evalFn = family === 'chebyshev' ? evalChebyshev : evalLegendre;
-  const zeros =
-    family === 'chebyshev' && selected >= 1
-      ? Array.from({ length: selected }, (_, k) => Math.cos(((2 * k + 1) * Math.PI) / (2 * selected)))
-      : [];
+  const [view, setView] = useState<'single' | 'pair' | 'family'>('single');
+  const zeros = family === 'chebyshev'
+    ? Array.from({ length: selected }, (_, k) => Math.cos(((2 * k + 1) * Math.PI) / (2 * selected)))
+    : LEGENDRE_ZEROS[selected];
+  const curves = [
+    { label: CHEBYSHEV_FORMULAS[selected].split(' =')[0], fn: (t: number) => evalChebyshev(selected, t), color: Theme.blue },
+    { label: LEGENDRE_FORMULAS[selected].split(' =')[0], fn: (t: number) => evalLegendre(selected, t), color: Theme.orange },
+  ];
+  const active = family === 'chebyshev' ? 0 : 1;
+
+  const displayed: Curve[] = [curves[active]];
+  if (view === 'pair') displayed.push({ ...curves[1 - active], dashed: true });
+  if (view === 'family') {
+    const evaluate = family === 'chebyshev' ? evalChebyshev : evalLegendre;
+    const formulas = family === 'chebyshev' ? CHEBYSHEV_FORMULAS : LEGENDRE_FORMULAS;
+    formulas.forEach((formula, n) => {
+      if (n !== selected) displayed.push({ label: formula.split(' =')[0], fn: t => evaluate(n, t), color: 'var(--mafs-fg)', reference: true });
+    });
+  }
 
   return (
     <DemoCard
       title="正交多项式家族：Legendre Pₙ(t) 与 Chebyshev Tₙ(t)"
-      description="在 [−1, 1] 上对比两族正交多项式。注意 Chebyshev 多项式始终在 ±1 之间等幅震荡，零点分布两端密、中间疏。"
+      description="圆点标出当前多项式的零点。同阶对比时，虚线表示另一族的曲线。同族对比时，浅色线表示其余阶数。"
       onReset={() => {
         setFamily('chebyshev');
         setSelected(3);
+        setView('single');
       }}
       controls={
         <>
@@ -81,7 +100,7 @@ export function OrthogonalPolyPlot() {
             ]}
           />
           <label className="flex items-center gap-2">
-            <span>高亮阶数 n = {selected}</span>
+            <span>阶数 n = {selected}</span>
             <input
               type="range"
               min={0}
@@ -92,6 +111,11 @@ export function OrthogonalPolyPlot() {
               className="w-28 accent-fd-primary"
             />
           </label>
+          <DemoToggle value={view} onChange={setView} options={[
+            { value: 'single', label: '仅当前阶' },
+            { value: 'pair', label: '同阶两族' },
+            { value: 'family', label: '同族各阶' },
+          ]} />
         </>
       }
       stats={
@@ -103,28 +127,15 @@ export function OrthogonalPolyPlot() {
             {family === 'chebyshev' ? '1 / √(1 − t²)' : '1（常权）'}
           </DemoStat>
           <DemoStat label="[-1, 1] 振幅特征">
-            {family === 'chebyshev' ? '极值全部恰好到达 ±1' : '内部极值小于 1，端点为 ±1'}
+            {selected === 0 ? '常数 1，无零点' : family === 'chebyshev' ? '极值交替达到 ±1' : '区间内部绝对值小于 1'}
           </DemoStat>
         </>
       }
     >
-      <Mafs height={270} viewBox={{ x: [-1.2, 1.2], y: [-1.25, 1.25] }}>
-        <Coordinates.Cartesian />
-        <Line.Segment point1={[-1, 1]} point2={[1, 1]} color={Theme.indigo} style="dashed" opacity={0.35} />
-        <Line.Segment point1={[-1, -1]} point2={[1, -1]} color={Theme.indigo} style="dashed" opacity={0.35} />
-        {[0, 1, 2, 3, 4].map((n) => (
-          <Plot.OfX
-            key={n}
-            y={(t) => (t >= -1.03 && t <= 1.03 ? evalFn(n, t) : NaN)}
-            color={POLY_COLORS[n]}
-            weight={n === selected ? 3 : 1.3}
-            opacity={n === selected ? 1 : 0.25}
-          />
-        ))}
-        {zeros.map((z, idx) => (
-          <Point key={idx} x={z} y={0} color={POLY_COLORS[selected]} />
-        ))}
-      </Mafs>
+      <CurveComparison x={[-1.12, 1.12]} y={[-1.22, 1.22]} dx={0.5} dy={0.5} domain={[-1, 1]}
+        curves={displayed}>
+        {zeros.map((z, idx) => <Point key={idx} x={z} y={0} color={curves[active].color} />)}
+      </CurveComparison>
     </DemoCard>
   );
 }

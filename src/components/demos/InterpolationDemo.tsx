@@ -1,7 +1,8 @@
 'use client';
 
 import { useState, useMemo } from 'react';
-import { Mafs, Coordinates, Plot, Point, Line, Theme, useMovablePoint } from 'mafs';
+import { Plot, Point, Line, Theme, useMovablePoint } from 'mafs';
+import { paddedRange, PlotFrame } from './PlotFrame';
 import { DemoCard, DemoStat, DemoToggle } from './DemoCard';
 
 function lagrangeEval(xs: number[], ys: number[], x: number): number {
@@ -46,14 +47,18 @@ export function InterpolationDemo() {
     return { xs, ys };
   }, [degree, nodeType, fnType]);
 
-  const maxError = useMemo(() => {
+  const { maxError, range } = useMemo(() => {
     let maxE = 0;
+    let low = 0, high = 0;
     for (let k = 0; k <= 200; k++) {
       const x = -1 + (2 * k) / 200;
-      const e = Math.abs(f(x) - lagrangeEval(nodes.xs, nodes.ys, x));
+      const fx = f(x), px = lagrangeEval(nodes.xs, nodes.ys, x);
+      low = Math.min(low, fx, px);
+      high = Math.max(high, fx, px);
+      const e = Math.abs(fx - px);
       if (e > maxE) maxE = e;
     }
-    return maxE;
+    return { maxError: maxE, range: paddedRange(low, high) };
   }, [nodes, fnType]);
 
   const probeX = probe.x;
@@ -118,11 +123,10 @@ export function InterpolationDemo() {
         </>
       }
     >
-      <Mafs height={310} viewBox={{ x: [-1.25, 1.25], y: [-0.8, 1.4] }}>
-        <Coordinates.Cartesian />
-        <Plot.OfX y={f} color={Theme.blue} weight={2.5} />
+      <PlotFrame x={[-1.12, 1.12]} y={range} dx={0.5}>
+        <Plot.OfX domain={[-1, 1]} y={f} color={Theme.blue} weight={2.5} />
         <Plot.OfX
-          y={(x) => (x >= -1.05 && x <= 1.05 ? lagrangeEval(nodes.xs, nodes.ys, x) : NaN)}
+          domain={[-1, 1]} y={(x) => lagrangeEval(nodes.xs, nodes.ys, x)}
           color={Theme.red}
           weight={2}
         />
@@ -137,7 +141,7 @@ export function InterpolationDemo() {
         />
         <Point x={probeX} y={probePx} color={Theme.orange} />
         {probe.element}
-      </Mafs>
+      </PlotFrame>
     </DemoCard>
   );
 }

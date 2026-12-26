@@ -1,7 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { Coordinates, Line, Mafs, Plot, Point, Theme, useMovablePoint } from 'mafs';
+import { Line, Plot, Point, Theme, useMovablePoint } from 'mafs';
+import { PlotFrame } from './PlotFrame';
 import { DemoCard, DemoStat, DemoToggle } from './DemoCard';
 
 /**
@@ -43,6 +44,9 @@ export function MultipleRootPlot() {
     cobwebSegs.push({ p1: [cx, nx], p2: [nx, nx] });
     cx = nx;
   }
+
+  const iterates = cobwebSegs.map(seg => seg.p2[1]);
+  const webRange: [number, number] = [Math.min(0, ...iterates) - 0.2, Math.max(2, ...iterates) + 0.2];
 
   return (
     <DemoCard
@@ -121,8 +125,7 @@ export function MultipleRootPlot() {
       }
     >
       {mode === 'multiplicity' ? (
-        <Mafs height={270} viewBox={{ x: [0.6, 2.25], y: [-0.35, 1.35] }}>
-          <Coordinates.Cartesian />
+        <PlotFrame x={[0.55, 2.23]} y={[-0.45, Math.max(1.28, fx0 + 0.2)]} dx={0.25}>
           <Plot.OfX y={f} color={Theme.blue} weight={2.5} />
           <Line.Segment point1={[x0, 0]} point2={[x0, fx0]} color={Theme.orange} style="dashed" />
           <Line.Segment point1={[x0, fx0]} point2={[x1Std, 0]} color={Theme.orange} weight={2} />
@@ -139,10 +142,9 @@ export function MultipleRootPlot() {
           <Point x={x1Std} y={0} color={Theme.orange} />
           {m > 1 && <Point x={x1Mod} y={0} color={Theme.green} />}
           {x0Point.element}
-        </Mafs>
+        </PlotFrame>
       ) : (
-        <Mafs height={270} viewBox={{ x: [0, 2.2], y: [0, 2.2] }}>
-          <Coordinates.Cartesian />
+        <PlotFrame equal x={webRange} y={webRange}>
           <Plot.OfX y={(x) => x} color={Theme.green} style="dashed" weight={1.8} />
           <Plot.OfX y={phi} color={Theme.blue} weight={2.5} />
           {cobwebSegs.map((seg, i) => (
@@ -150,7 +152,7 @@ export function MultipleRootPlot() {
           ))}
           <Point x={1} y={1} color={Theme.red} />
           <Point x={1.75} y={1.75} color={Theme.orange} />
-        </Mafs>
+        </PlotFrame>
       )}
     </DemoCard>
   );

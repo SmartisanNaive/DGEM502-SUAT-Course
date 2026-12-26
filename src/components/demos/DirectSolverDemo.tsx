@@ -1,7 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { Mafs, Coordinates, Plot, Point, Line, Theme } from 'mafs';
+import { Plot, Point, Line, Theme } from 'mafs';
+import { PlotFrame } from './PlotFrame';
 import { DemoCard, DemoStat } from './DemoCard';
 
 export function DirectSolverDemo() {
@@ -19,6 +20,8 @@ export function DirectSolverDemo() {
 
   // cond_inf(A): ||A||_inf = 2 + eps, A^{-1} = (1/eps) [[1+eps, -1], [-1, 1]], ||A^{-1}||_inf = (2+eps)/eps
   const condInf = ((2 + eps) * (2 + eps)) / eps;
+
+  const radius = Math.max(1.7, Math.abs(deltaB / eps) * 1.15);
 
   return (
     <DemoCard
@@ -66,15 +69,14 @@ export function DirectSolverDemo() {
         </>
       }
     >
-      <Mafs height={290} viewBox={{ x: [-2, 4], y: [-2, 4] }}>
-        <Coordinates.Cartesian />
+      <PlotFrame equal x={[1-radius, 1+radius]} y={[1-radius, 1+radius]}>
         <Plot.OfX y={(x) => 2 - x} color={Theme.blue} weight={2} />
         <Plot.OfX y={(x) => (2 + eps - x) / (1 + eps)} color={Theme.green} style="dashed" weight={2} />
         <Plot.OfX y={(x) => (2 + eps + deltaB - x) / (1 + eps)} color={Theme.red} weight={2} />
         <Line.Segment point1={[xExact, yExact]} point2={[xPert, yPert]} color={Theme.orange} />
         <Point x={xExact} y={yExact} color={Theme.blue} />
         <Point x={xPert} y={yPert} color={Theme.red} />
-      </Mafs>
+      </PlotFrame>
     </DemoCard>
   );
 }

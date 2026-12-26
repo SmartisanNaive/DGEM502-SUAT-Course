@@ -1,6 +1,7 @@
 'use client';
 
-import { Coordinates, Line, Mafs, Plot, Polygon, Theme, Vector, useMovablePoint } from 'mafs';
+import { Line, Plot, Polygon, Theme, Vector, useMovablePoint } from 'mafs';
+import { PlotFrame } from './PlotFrame';
 import { DemoCard, DemoStat } from './DemoCard';
 
 /**
@@ -44,8 +45,7 @@ export function NormUnitBallPlot() {
           ‖x‖∞ = 1（正方形）
         </span>
       </div>
-      <Mafs height={280} viewBox={{ x: [-1.6, 1.6], y: [-1.5, 1.5] }}>
-        <Coordinates.Cartesian />
+      <PlotFrame equal x={[-1.62, 1.62]} y={[-1.62, 1.62]} dx={0.5} dy={0.5}>
         <Polygon
           points={[[-1, -1], [1, -1], [1, 1], [-1, 1]]}
           color={Theme.green}
@@ -68,7 +68,7 @@ export function NormUnitBallPlot() {
         <Line.Segment point1={[x1, 0]} point2={[x1, x2]} color={Theme.indigo} style="dashed" opacity={0.45} />
         <Vector tail={[0, 0]} tip={[x1, x2]} color={Theme.orange} />
         {vec.element}
-      </Mafs>
+      </PlotFrame>
     </DemoCard>
   );
 }

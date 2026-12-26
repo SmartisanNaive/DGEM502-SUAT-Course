@@ -1,7 +1,8 @@
 'use client';
 
 import { useState, useMemo } from 'react';
-import { Mafs, Coordinates, Plot, Point, Line, Theme, useMovablePoint } from 'mafs';
+import { Plot, Point, Line, Theme, useMovablePoint } from 'mafs';
+import { PlotFrame } from './PlotFrame';
 import { DemoCard, DemoStat, DemoToggle } from './DemoCard';
 
 export function RootFindingDemo() {
@@ -35,6 +36,8 @@ export function RootFindingDemo() {
     }
     return { xs, segments };
   }, [x0Point.x, steps]);
+
+  const maxX = Math.max(2.85, ...newtonData.xs);
 
   const fixedData = useMemo(() => {
     const xs = [x0Point.x];
@@ -116,8 +119,7 @@ export function RootFindingDemo() {
       }
     >
       {method === 'newton' ? (
-        <Mafs height={290} viewBox={{ x: [0, 3], y: [-1.8, 5.5] }}>
-          <Coordinates.Cartesian />
+        <PlotFrame x={[-0.23, maxX + 0.2]} y={[-2.6, f(maxX) + 0.7]} dx={0.5}>
           <Plot.OfX y={f} color={Theme.blue} weight={2.5} />
           {newtonData.segments.map((seg, i) => (
             <Line.Segment
@@ -133,10 +135,9 @@ export function RootFindingDemo() {
           ))}
           <Point x={root} y={0} color={Theme.green} />
           {x0Point.element}
-        </Mafs>
+        </PlotFrame>
       ) : method === 'fixed' ? (
-        <Mafs height={290} viewBox={{ x: [0, 3], y: [0, 3] }}>
-          <Coordinates.Cartesian />
+        <PlotFrame equal x={[-0.26, 3]} y={[-0.26, 3]}>
           <Plot.OfX y={(x) => x} color={Theme.green} style="dashed" weight={1.8} />
           <Plot.OfX y={g} color={Theme.blue} weight={2.5} />
           {fixedData.segments.map((seg, i) => (
@@ -144,10 +145,9 @@ export function RootFindingDemo() {
           ))}
           <Point x={root} y={root} color={Theme.red} />
           {x0Point.element}
-        </Mafs>
+        </PlotFrame>
       ) : (
-        <Mafs height={290} viewBox={{ x: [0, 3], y: [-1.8, 5.5] }}>
-          <Coordinates.Cartesian />
+        <PlotFrame x={[-0.2, 2.75]} y={[-2.45, 4.85]} dx={0.5} dy={1}>
           <Plot.OfX y={f} color={Theme.blue} weight={2.5} />
           <Line.Segment
             point1={[bisectionData.a, 0]}
@@ -161,7 +161,7 @@ export function RootFindingDemo() {
             <Point key={i} x={x} y={0} color={Theme.orange} />
           ))}
           <Point x={root} y={0} color={Theme.red} />
-        </Mafs>
+        </PlotFrame>
       )}
     </DemoCard>
   );

@@ -1,7 +1,8 @@
 'use client';
 
 import { useState, useMemo } from 'react';
-import { Mafs, Coordinates, Plot, Point, Line, Theme, useMovablePoint } from 'mafs';
+import { Plot, Point, Line, Theme, useMovablePoint } from 'mafs';
+import { PlotFrame } from './PlotFrame';
 import { DemoCard, DemoStat, DemoToggle } from './DemoCard';
 
 export function IterativeSolverDemo() {
@@ -103,8 +104,7 @@ export function IterativeSolverDemo() {
         </>
       }
     >
-      <Mafs height={290} viewBox={{ x: [-2.5, 3.5], y: [-1, 3] }}>
-        <Coordinates.Cartesian />
+      <PlotFrame equal x={[-2.3, 3.3]} y={[-1.2, 3.2]}>
         <Plot.OfX y={(x) => (6 - 4 * x) / 2} color={Theme.blue} weight={2} />
         <Plot.OfX y={(x) => (5 - 2 * x) / 3} color={Theme.green} weight={2} />
         {path.slice(0, -1).map((pt, i) => (
@@ -121,7 +121,7 @@ export function IterativeSolverDemo() {
         ))}
         <Point x={1} y={1} color={Theme.red} />
         {start.element}
-      </Mafs>
+      </PlotFrame>
     </DemoCard>
   );
 }

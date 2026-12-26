@@ -1,7 +1,8 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { Coordinates, Line, Mafs, Plot, Point, Theme } from 'mafs';
+import { Line, Plot, Point, Theme } from 'mafs';
+import { PlotFrame } from './PlotFrame';
 import { DemoCard, DemoStat, DemoToggle } from './DemoCard';
 
 const BASIS_NODES = [-1, 0.2, 1] as const;
@@ -66,15 +67,14 @@ export function LagrangeBasisPlot() {
         </>
       }
     >
-      <Mafs height={270} viewBox={{ x: [-1.35, 1.35], y: [-0.65, 1.45] }}>
-        <Coordinates.Cartesian />
+      <PlotFrame x={[-1.12, 1.12]} y={[-0.48, 1.42]} dx={0.5} dy={0.25}>
         <Line.Segment point1={[-1.35, 1]} point2={[1.35, 1]} color={Theme.indigo} style="dashed" opacity={0.35} />
         {BASIS_NODES.map((xi, i) => {
           const active = focus === 'all' || focus === String(i);
           return (
             <Plot.OfX
               key={i}
-              y={(x) => (x >= -1.2 && x <= 1.2 ? lagrangeBasis(BASIS_NODES, i, x) : NaN)}
+              domain={[-1, 1]} y={(x) => lagrangeBasis(BASIS_NODES, i, x)}
               color={BASIS_COLORS[i]}
               weight={active ? 2.5 : 1.2}
               opacity={active ? 0.95 : 0.16}
@@ -93,7 +93,7 @@ export function LagrangeBasisPlot() {
         {showSum && (
           <>
             <Plot.OfX
-              y={(x) => (x >= -1.2 && x <= 1.2 ? combined(x) : NaN)}
+              domain={[-1, 1]} y={combined}
               color={Theme.red}
               weight={2.8}
             />
@@ -102,7 +102,7 @@ export function LagrangeBasisPlot() {
             ))}
           </>
         )}
-      </Mafs>
+      </PlotFrame>
     </DemoCard>
   );
 }
@@ -140,11 +140,11 @@ export function OmegaComparePlot() {
   }, [degree]);
 
   const omegaEq = (x: number) =>
-    x >= -1.03 && x <= 1.03 ? eqNodes.reduce((p, xi) => p * (x - xi), 1) : NaN;
+    eqNodes.reduce((p, xi) => p * (x - xi), 1);
   const omegaCh = (x: number) =>
-    x >= -1.03 && x <= 1.03 ? chNodes.reduce((p, xi) => p * (x - xi), 1) : NaN;
+    chNodes.reduce((p, xi) => p * (x - xi), 1);
 
-  const ySpan = Math.max(chebBound * 3.5, Math.min(eqMax * 1.25, 0.28));
+  const ySpan = 1.2 * (mode === 'chebyshev' ? chebBound : eqMax);
 
   return (
     <DemoCard
@@ -187,15 +187,14 @@ export function OmegaComparePlot() {
         </>
       }
     >
-      <Mafs height={270} preserveAspectRatio={false} viewBox={{ x: [-1.18, 1.18], y: [-ySpan, ySpan] }}>
-        <Coordinates.Cartesian />
+      <PlotFrame x={[-1.12, 1.12]} y={[-ySpan, ySpan]} dx={0.5}>
         <Line.Segment point1={[-1, chebBound]} point2={[1, chebBound]} color={Theme.blue} style="dashed" opacity={0.45} />
         <Line.Segment point1={[-1, -chebBound]} point2={[1, -chebBound]} color={Theme.blue} style="dashed" opacity={0.45} />
-        {mode !== 'chebyshev' && <Plot.OfX y={omegaEq} color={Theme.orange} weight={2.2} />}
-        {mode !== 'equidistant' && <Plot.OfX y={omegaCh} color={Theme.blue} weight={2.4} />}
+        {mode !== 'chebyshev' && <Plot.OfX domain={[-1, 1]} y={omegaEq} color={Theme.orange} weight={2.2} />}
+        {mode !== 'equidistant' && <Plot.OfX domain={[-1, 1]} y={omegaCh} color={Theme.blue} weight={2.4} />}
         {mode !== 'equidistant' && chNodes.map((xi, i) => <Point key={`ch-${i}`} x={xi} y={0} color={Theme.blue} />)}
         {mode === 'equidistant' && eqNodes.map((xi, i) => <Point key={`eq-${i}`} x={xi} y={0} color={Theme.orange} />)}
-      </Mafs>
+      </PlotFrame>
     </DemoCard>
   );
 }

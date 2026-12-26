@@ -1,7 +1,8 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { Coordinates, Line, Mafs, Plot, Point, Theme } from 'mafs';
+import { Line, Plot, Point, Theme } from 'mafs';
+import { PlotFrame } from './PlotFrame';
 import { DemoCard, DemoStat, DemoToggle } from './DemoCard';
 
 /**
@@ -52,6 +53,8 @@ export function SpectralRadiusDemo() {
   }, [a, method, omega]);
 
   const spd = Math.abs(a) < 1;
+
+  const radius = Math.max(1.9, ...path.map(([x, y]) => Math.max(Math.abs(x), Math.abs(y)) * 1.12));
 
   return (
     <DemoCard
@@ -115,8 +118,7 @@ export function SpectralRadiusDemo() {
         </>
       }
     >
-      <Mafs height={270} viewBox={{ x: [-2.4, 2.4], y: [-1.8, 1.8] }}>
-        <Coordinates.Cartesian />
+      <PlotFrame equal x={[-radius, radius]} y={[-radius, radius]}>
         <Plot.OfX y={(x) => (Math.abs(a) > 0.05 ? x / a : NaN)} color={Theme.blue} opacity={0.45} weight={1.8} />
         <Plot.OfX y={(x) => a * x} color={Theme.green} opacity={0.45} weight={1.8} />
         {path.slice(0, -1).map((pt, i) => (
@@ -126,7 +128,7 @@ export function SpectralRadiusDemo() {
           <Point key={i} x={pt[0]} y={pt[1]} color={i === 0 ? Theme.red : Theme.orange} />
         ))}
         <Point x={0} y={0} color={Theme.green} />
-      </Mafs>
+      </PlotFrame>
     </DemoCard>
   );
 }

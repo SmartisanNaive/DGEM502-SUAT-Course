@@ -27,7 +27,7 @@ export function DemoToggle<T extends string>({
   options: readonly DemoToggleOption<T>[];
 }) {
   return (
-    <div className="flex items-center gap-1 rounded-md border border-fd-border bg-fd-background p-0.5">
+    <div className="flex max-w-full flex-wrap items-center gap-1 rounded-md border border-fd-border bg-fd-background p-0.5">
       {options.map((option) => {
         const active = value === option.value;
         return (

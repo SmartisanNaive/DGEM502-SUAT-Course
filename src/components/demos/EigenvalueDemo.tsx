@@ -1,7 +1,8 @@
 'use client';
 
 import { useState, useMemo } from 'react';
-import { Mafs, Coordinates, Plot, Vector, Point, Theme } from 'mafs';
+import { Plot, Vector, Point, Theme } from 'mafs';
+import { PlotFrame } from './PlotFrame';
 import { DemoCard, DemoStat } from './DemoCard';
 
 export function EigenvalueDemo() {
@@ -51,6 +52,8 @@ export function EigenvalueDemo() {
   const rayleigh =
     lastV[0] * (a11 * lastV[0] + a12 * lastV[1]) +
     lastV[1] * (a12 * lastV[0] + a22 * lastV[1]);
+
+  const radius = Math.max(1.8, Math.abs(l1) + 0.35, Math.abs(l2) + 0.35);
 
   return (
     <DemoCard
@@ -126,8 +129,7 @@ export function EigenvalueDemo() {
         </>
       }
     >
-      <Mafs height={290} viewBox={{ x: [-3, 3], y: [-3, 3] }}>
-        <Coordinates.Cartesian />
+      <PlotFrame equal x={[-radius, radius]} y={[-radius, radius]}>
         <Plot.Parametric
           t={[0, 2 * Math.PI]}
           xy={(t) => [Math.cos(t), Math.sin(t)]}
@@ -149,7 +151,7 @@ export function EigenvalueDemo() {
         <Vector tail={[0, 0]} tip={[v2[0] * l2, v2[1] * l2]} color={Theme.indigo} />
         <Vector tail={[0, 0]} tip={[lastV[0] * 1.5, lastV[1] * 1.5]} color={Theme.orange} />
         <Point x={lastV[0]} y={lastV[1]} color={Theme.orange} />
-      </Mafs>
+      </PlotFrame>
     </DemoCard>
   );
 }
