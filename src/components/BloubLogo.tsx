@@ -1,20 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import {
-  BloubBot,
-  SHAPES,
-  EXPRESSIONS,
-  type ShapeId,
-  type ExpressionId,
-} from '@meowsora/bloub-react';
-import {
-  PlushBot,
-  PLUSH_SHAPES,
-  type PlushShapeId,
-} from '@meowsora/bloub-react/plush';
-
-const LOGO_COLOR = '#3B93F0';
+import type { StateId } from '@meowsora/bloub-core';
+import { FlatBloubBot, useKamiColors } from './StudyAvatar';
 
 interface BloubLogoProps {
   size?: number;
@@ -22,79 +10,33 @@ interface BloubLogoProps {
   className?: string;
 }
 
-type LogoState =
-  | {
-      variant: 'plush';
-      shape: PlushShapeId;
-      expression: ExpressionId;
-    }
-  | {
-      variant: 'flat';
-      shape: ShapeId;
-      expression: ExpressionId;
-    };
-
-function pickRandom<T>(arr: readonly T[]): T {
-  return arr[Math.floor(Math.random() * arr.length)];
-}
-
 export function BloubLogo({ size = 28, interactive = false, className = '' }: BloubLogoProps) {
-  const [state, setState] = useState<LogoState>({
-    variant: 'plush',
-    shape: 'ghost',
-    expression: 'curious',
-  });
-
-  const randomize = () => {
-    const exprIds = EXPRESSIONS.map((e) => e.id);
-    const usePlush = Math.random() < 0.7; // 70% Plush, 30% Flat for variety
-    if (usePlush) {
-      setState({
-        variant: 'plush',
-        shape: pickRandom(PLUSH_SHAPES),
-        expression: pickRandom(exprIds),
-      });
-    } else {
-      const flatShapeIds = SHAPES.map((s) => s.id);
-      setState({
-        variant: 'flat',
-        shape: pickRandom(flatShapeIds),
-        expression: pickRandom(exprIds),
-      });
-    }
-  };
+  const { ink, paper } = useKamiColors('background');
+  const [state, setState] = useState<StateId>('idle');
 
   useEffect(() => {
-    randomize();
-  }, []);
+    if (state === 'idle') return;
+    const timer = window.setTimeout(() => setState('idle'), 1100);
+    return () => window.clearTimeout(timer);
+  }, [state]);
 
   return (
     <span
-      onClick={interactive ? randomize : undefined}
-      title={interactive ? '点击随机切换 Plush / Flat 造型（每次刷新也会自动更换）' : undefined}
+      onClick={interactive ? () => setState('wink') : undefined}
       className={`inline-flex items-center justify-center select-none ${
-        interactive ? 'cursor-pointer transition-transform hover:scale-105 active:scale-95' : ''
+        interactive ? 'cursor-pointer transition-opacity duration-150 hover:opacity-80' : ''
       } ${className}`}
     >
-      {state.variant === 'plush' ? (
-        <PlushBot
-          shape={state.shape}
-          color={LOGO_COLOR}
-          expression={state.expression}
-          size={size}
-          follow={true}
-          ariaLabel="数值分析 DGEM502 Plush 动态 Logo"
-        />
-      ) : (
-        <BloubBot
-          shape={state.shape}
-          color={LOGO_COLOR}
-          expression={state.expression}
-          size={size}
-          follow={true}
-          ariaLabel="数值分析 DGEM502 Flat 动态 Logo"
-        />
-      )}
+      <FlatBloubBot
+        shape="ghost"
+        color={ink}
+        paper={paper}
+        expression="curious"
+        state={state}
+        size={size}
+        follow={true}
+        ariaLabel="数值分析 DGEM502 标志"
+      />
     </span>
   );
 }

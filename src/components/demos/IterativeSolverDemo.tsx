@@ -2,7 +2,7 @@
 
 import { useState, useMemo } from 'react';
 import { Mafs, Coordinates, Plot, Point, Line, Theme, useMovablePoint } from 'mafs';
-import { DemoCard } from './DemoCard';
+import { DemoCard, DemoStat, DemoToggle } from './DemoCard';
 
 export function IterativeSolverDemo() {
   const [method, setMethod] = useState<'jacobi' | 'gs' | 'sor'>('gs');
@@ -42,8 +42,8 @@ export function IterativeSolverDemo() {
 
   return (
     <DemoCard
-      title="Jacobi / Gauss-Seidel / SOR 迭代轨迹演示"
-      description="求解 4x₁ + 2x₂ = 6, 2x₁ + 3x₂ = 5（真解 (1,1)）。拖动初值点 x⁽⁰⁾ 观察不同迭代法的收敛路径"
+      title="Jacobi / Gauss-Seidel / SOR 迭代路径"
+      description="求解 4x₁ + 2x₂ = 6, 2x₁ + 3x₂ = 5（真解 (1, 1)），拖动初值点 x⁽⁰⁾ 看不同更新策略的收敛路径"
       onReset={() => {
         start.setPoint([-1.5, 2.0]);
         setMethod('gs');
@@ -52,26 +52,15 @@ export function IterativeSolverDemo() {
       }}
       controls={
         <>
-          <div className="flex items-center gap-1 rounded-md border border-fd-border bg-fd-background p-0.5">
-            {([
-              ['jacobi', 'Jacobi'],
-              ['gs', 'Gauss-Seidel'],
-              ['sor', 'SOR'],
-            ] as const).map(([key, label]) => (
-              <button
-                key={key}
-                type="button"
-                onClick={() => setMethod(key)}
-                className={`rounded px-2.5 py-1 font-medium transition-colors ${
-                  method === key
-                    ? 'bg-fd-primary text-fd-primary-foreground'
-                    : 'text-fd-muted-foreground hover:text-fd-foreground'
-                }`}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
+          <DemoToggle
+            value={method}
+            onChange={setMethod}
+            options={[
+              { value: 'jacobi', label: 'Jacobi' },
+              { value: 'gs', label: 'Gauss-Seidel' },
+              { value: 'sor', label: 'SOR' },
+            ]}
+          />
 
           {method === 'sor' && (
             <label className="flex items-center gap-2">
@@ -104,24 +93,13 @@ export function IterativeSolverDemo() {
       }
       stats={
         <>
-          <div className="rounded-lg border border-fd-border bg-fd-background p-2.5">
-            <div className="text-fd-muted-foreground">当前方法</div>
-            <div className="mt-0.5 font-semibold">
-              {method === 'jacobi' ? 'Jacobi (同步更新)' : method === 'gs' ? 'Gauss-Seidel (即时更新)' : `SOR (ω = ${omega.toFixed(2)})`}
-            </div>
-          </div>
-          <div className="rounded-lg border border-fd-border bg-fd-background p-2.5">
-            <div className="text-fd-muted-foreground">第 {steps} 步迭代解 x^({steps})</div>
-            <div className="mt-0.5 font-mono font-semibold text-blue-500">
-              ({last[0].toFixed(4)}, {last[1].toFixed(4)})
-            </div>
-          </div>
-          <div className="rounded-lg border border-fd-border bg-fd-background p-2.5">
-            <div className="text-fd-muted-foreground">欧氏误差 ‖x^(k) - x*‖₂</div>
-            <div className="mt-0.5 font-mono font-semibold text-emerald-500">
-              {err.toExponential(3)}
-            </div>
-          </div>
+          <DemoStat label="当前方法">
+            {method === 'jacobi' ? 'Jacobi (同步更新)' : method === 'gs' ? 'Gauss-Seidel (即时更新)' : `SOR (ω = ${omega.toFixed(2)})`}
+          </DemoStat>
+          <DemoStat label={`第 ${steps} 步迭代解 x⁽${steps}⁾`} tone="primary">
+            ({last[0].toFixed(4)}, {last[1].toFixed(4)})
+          </DemoStat>
+          <DemoStat label="欧氏误差 ‖x⁽ᵏ⁾ - x*‖₂">{err.toExponential(3)}</DemoStat>
         </>
       }
     >

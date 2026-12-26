@@ -2,7 +2,7 @@
 
 import { useState, useMemo } from 'react';
 import { Mafs, Coordinates, Plot, Vector, Point, Theme } from 'mafs';
-import { DemoCard } from './DemoCard';
+import { DemoCard, DemoStat } from './DemoCard';
 
 export function EigenvalueDemo() {
   const [a11, setA11] = useState(2.0);
@@ -54,8 +54,8 @@ export function EigenvalueDemo() {
 
   return (
     <DemoCard
-      title="特征值几何意义与幂法收敛演示"
-      description="对称矩阵 A 将单位圆映射为椭圆，其主轴即特征向量方向；橙色向量展示幂法逐步对齐主特征方向"
+      title="特征值几何意义与幂法"
+      description="对称矩阵 A 把单位圆拉成椭圆，主轴就是特征向量方向；橙色向量是幂法迭代的逼近过程"
       onReset={() => {
         setA11(2.0);
         setA12(0.8);
@@ -116,24 +116,13 @@ export function EigenvalueDemo() {
       }
       stats={
         <>
-          <div className="rounded-lg border border-fd-border bg-fd-background p-2.5">
-            <div className="text-fd-muted-foreground">精确特征值 λ₁, λ₂</div>
-            <div className="mt-0.5 font-mono font-semibold text-blue-500">
-              {l1.toFixed(3)}, {l2.toFixed(3)}
-            </div>
-          </div>
-          <div className="rounded-lg border border-fd-border bg-fd-background p-2.5">
-            <div className="text-fd-muted-foreground">谱半径 ρ(A) = max|λ|</div>
-            <div className="mt-0.5 font-mono font-semibold">
-              {Math.max(Math.abs(l1), Math.abs(l2)).toFixed(3)}
-            </div>
-          </div>
-          <div className="rounded-lg border border-fd-border bg-fd-background p-2.5">
-            <div className="text-fd-muted-foreground">幂法 Rayleigh 商估计</div>
-            <div className="mt-0.5 font-mono font-semibold text-orange-500">
-              {rayleigh.toFixed(4)}
-            </div>
-          </div>
+          <DemoStat label="精确特征值 λ₁, λ₂" tone="primary">
+            {l1.toFixed(3)}, {l2.toFixed(3)}
+          </DemoStat>
+          <DemoStat label="谱半径 ρ(A) = max|λ|">
+            {Math.max(Math.abs(l1), Math.abs(l2)).toFixed(3)}
+          </DemoStat>
+          <DemoStat label="幂法 Rayleigh 商估计">{rayleigh.toFixed(4)}</DemoStat>
         </>
       }
     >

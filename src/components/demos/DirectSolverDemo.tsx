@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { Mafs, Coordinates, Plot, Point, Line, Theme } from 'mafs';
-import { DemoCard } from './DemoCard';
+import { DemoCard, DemoStat } from './DemoCard';
 
 export function DirectSolverDemo() {
   const [eps, setEps] = useState(0.25);
@@ -22,8 +22,8 @@ export function DirectSolverDemo() {
 
   return (
     <DemoCard
-      title="病态线性方程组与条件数几何演示"
-      description="方程组 x + y = 2 与 x + (1+ε)y = 2+ε 的两条直线夹角随 ε 减小而趋于平行，右端微扰 Δb 被条件数急剧放大"
+      title="病态线性方程组与条件数"
+      description="两条直线在 ε 变小时几乎平行，右端微扰 Δb 会被条件数成倍放大"
       onReset={() => {
         setEps(0.25);
         setDeltaB(0.1);
@@ -58,28 +58,11 @@ export function DirectSolverDemo() {
       }
       stats={
         <>
-          <div className="rounded-lg border border-fd-border bg-fd-background p-2.5">
-            <div className="text-fd-muted-foreground">条件数 cond∞(A)</div>
-            <div
-              className={`mt-0.5 font-mono font-semibold ${
-                condInf > 50 ? 'text-red-500' : 'text-amber-500'
-              }`}
-            >
-              {condInf.toFixed(1)}
-            </div>
-          </div>
-          <div className="rounded-lg border border-fd-border bg-fd-background p-2.5">
-            <div className="text-fd-muted-foreground">精确解 x*</div>
-            <div className="mt-0.5 font-mono font-semibold text-blue-500">
-              (1.00, 1.00)
-            </div>
-          </div>
-          <div className="rounded-lg border border-fd-border bg-fd-background p-2.5">
-            <div className="text-fd-muted-foreground">扰动后解 x̃</div>
-            <div className="mt-0.5 font-mono font-semibold text-red-500">
-              ({xPert.toFixed(2)}, {yPert.toFixed(2)})
-            </div>
-          </div>
+          <DemoStat label="条件数 cond∞(A)" tone={condInf > 50 ? 'warn' : 'default'}>
+            {condInf.toFixed(1)}
+          </DemoStat>
+          <DemoStat label="精确解 x*" tone="primary">(1.00, 1.00)</DemoStat>
+          <DemoStat label="扰动后解 x̃">({xPert.toFixed(2)}, {yPert.toFixed(2)})</DemoStat>
         </>
       }
     >

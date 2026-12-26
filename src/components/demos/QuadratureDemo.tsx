@@ -2,7 +2,7 @@
 
 import { useState, useMemo } from 'react';
 import { Mafs, Coordinates, Plot, Polygon, Theme } from 'mafs';
-import { DemoCard } from './DemoCard';
+import { DemoCard, DemoStat, DemoToggle } from './DemoCard';
 
 export function QuadratureDemo() {
   const [method, setMethod] = useState<'midpoint' | 'trapezoid' | 'simpson'>('trapezoid');
@@ -79,34 +79,23 @@ export function QuadratureDemo() {
 
   return (
     <DemoCard
-      title="复合数值求积（中点 / 梯形 / Simpson）交互演示"
-      description="在 [0, π] 上对 f(x) = sin(x) + 0.35x 积分，调节子区间数 n 观察截断误差收敛阶"
+      title="复合数值求积（中点 / 梯形 / Simpson）"
+      description="在 [0, π] 上对 f(x) = sin(x) + 0.35x 积分，调整子区间数 n 看三种公式的误差收敛速度"
       onReset={() => {
         setMethod('trapezoid');
         setN(4);
       }}
       controls={
         <>
-          <div className="flex items-center gap-1 rounded-md border border-fd-border bg-fd-background p-0.5">
-            {([
-              ['midpoint', '复合中点'],
-              ['trapezoid', '复合梯形'],
-              ['simpson', '复合 Simpson'],
-            ] as const).map(([key, label]) => (
-              <button
-                key={key}
-                type="button"
-                onClick={() => setMethod(key)}
-                className={`rounded px-2.5 py-1 font-medium transition-colors ${
-                  method === key
-                    ? 'bg-fd-primary text-fd-primary-foreground'
-                    : 'text-fd-muted-foreground hover:text-fd-foreground'
-                }`}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
+          <DemoToggle
+            value={method}
+            onChange={setMethod}
+            options={[
+              { value: 'midpoint', label: '复合中点' },
+              { value: 'trapezoid', label: '复合梯形' },
+              { value: 'simpson', label: '复合 Simpson' },
+            ]}
+          />
 
           <label className="flex items-center gap-2">
             <span>子区间数 n = {effN}</span>
@@ -124,20 +113,9 @@ export function QuadratureDemo() {
       }
       stats={
         <>
-          <div className="rounded-lg border border-fd-border bg-fd-background p-2.5">
-            <div className="text-fd-muted-foreground">精确积分 ∫₀^π f(x)dx</div>
-            <div className="mt-0.5 font-mono font-semibold">{exact.toFixed(6)}</div>
-          </div>
-          <div className="rounded-lg border border-fd-border bg-fd-background p-2.5">
-            <div className="text-fd-muted-foreground">数值求积结果</div>
-            <div className="mt-0.5 font-mono font-semibold text-blue-500">{approx.toFixed(6)}</div>
-          </div>
-          <div className="rounded-lg border border-fd-border bg-fd-background p-2.5">
-            <div className="text-fd-muted-foreground">绝对误差 |I - Iₙ|</div>
-            <div className="mt-0.5 font-mono font-semibold text-emerald-500">
-              {err.toExponential(3)}
-            </div>
-          </div>
+          <DemoStat label="精确积分 ∫₀^π f(x)dx">{exact.toFixed(6)}</DemoStat>
+          <DemoStat label="数值求积结果" tone="primary">{approx.toFixed(6)}</DemoStat>
+          <DemoStat label="绝对误差 |I - Iₙ|">{err.toExponential(3)}</DemoStat>
         </>
       }
     >

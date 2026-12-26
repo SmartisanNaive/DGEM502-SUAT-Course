@@ -4,6 +4,8 @@ import Link from 'next/link';
 import {useSearchParams} from 'next/navigation';
 import {names,topics} from '@/lib/review';
 import {MathText} from '@/components/MathText';
+import {PaperSelect} from '@/components/ui/PaperSelect';
+import {Spoiler} from '@/components/ui/SpoilerText';
 const formulas=[
  ['1.2','绝对误差与相对误差',String.raw`|e|=|x^*-x|,\quad |e_r|=\frac{|e|}{|x|}`,'真值非零时才可算相对误差，留意题目指定的分母。'],
  ['1.3','一阶误差传播',String.raw`\Delta f\approx\sum_i \frac{\partial f}{\partial x_i}\Delta x_i`,'小扰动下作线性近似，估计最坏情况时各项取绝对值再相加。'],
@@ -27,7 +29,90 @@ const formulas=[
  ['9.2','改进 Euler 法',String.raw`p=y_n+hf_n,\quad y_{n+1}=y_n+\frac h2[f_n+f(x_{n+1},p)]`,'先显式预测，再用起点和预测终点的平均斜率校正。'],
  ['9.4','显式 Euler 绝对稳定性',String.raw`y'=\lambda y,\quad |1+h\lambda|<1`,'解要求衰减时用严格不等式。负实特征值对应 0 < h < 2/|λ|。'],
 ];
-function Catalog(){const params=useSearchParams();const [chapter,set]=useState(params.get('chapter')||'');const [search,find]=useState('');const [quiz,toggle]=useState(params.has('quiz'));const list=formulas.filter(([key,title,,note])=>(!chapter||key.startsWith(chapter+'.'))&&(title+note+names[Number(key[0])-1]).toLowerCase().includes(search.trim().toLowerCase()));return <main className="review-shell compact"><h1>公式速查</h1><p>先试着写出公式，再核对适用条件。</p><div className="actions my-6"><input placeholder="搜索名称、条件或算法" aria-label="搜索公式" value={search} onChange={e=>find(e.target.value)}/><select aria-label="章节" value={chapter} onChange={e=>set(e.target.value)}><option value="">全部章节</option>{names.map((n,i)=><option key={n} value={i+1}>{i+1} {n}</option>)}</select><button className="secondary" aria-pressed={quiz} onClick={()=>toggle(!quiz)}>{quiz?'显示全部':'默写模式'}</button></div>
- {!list.length&&<p>没有匹配的公式，请更换关键词或章节。</p>}
- {list.map(([key,title,tex,note])=>{const topic=topics.find(t=>t.key===key)!;const body=<><MathText text={`$$${tex}$$`}/><p>{note}</p></>;return <article className="paper" key={key}><small>第 {topic.chapter} 章 · {topic.title}</small><h2>{title}</h2>{quiz?<details><summary>揭晓公式</summary>{body}</details>:body}<div className="actions mt-5"><Link href={topic.href}>查看讲义 ↗</Link>{topic.ids.length>0&&<Link href={`/practice?ids=${topic.ids.join(',')}`}>练习 {topic.ids.length} 题 →</Link>}</div></article>})}</main>}
-export default function Page(){return <Suspense><Catalog/></Suspense>}
+function Catalog() {
+  const params = useSearchParams();
+  const [chapter, setChapter] = useState(params.get('chapter') || '');
+  const [search, setSearch] = useState('');
+  const [quiz, setQuiz] = useState(params.has('quiz'));
+  const [revealed, setRevealed] = useState<Record<string, boolean>>({});
+
+  const chapterOptions = [
+    { value: '', label: '全部章节' },
+    ...names.map((n, i) => ({ value: String(i + 1), label: `${String(i + 1).padStart(2, '0')} · ${n}` })),
+  ];
+
+  const query = search.trim().toLowerCase();
+  const list = formulas.filter(([key, title, , note]) =>
+    (!chapter || key.startsWith(`${chapter}.`)) &&
+    (title + note + names[Number(key[0]) - 1]).toLowerCase().includes(query),
+  );
+
+  return (
+    <main className="review-shell compact">
+      <h1>公式速查</h1>
+      <div className="actions formulas-toolbar my-6">
+        <input
+          placeholder="搜索名称、条件或算法"
+          aria-label="搜索公式"
+          value={search}
+          onChange={e => setSearch(e.target.value)}
+        />
+        <PaperSelect ariaLabel="章节" value={chapter} onChange={setChapter} options={chapterOptions} />
+        <button
+          className="secondary"
+          aria-pressed={quiz}
+          onClick={() => {
+            setQuiz(!quiz);
+            setRevealed({});
+          }}
+        >
+          {quiz ? '显示全部' : '默写模式'}
+        </button>
+        {quiz && Object.values(revealed).some(Boolean) && (
+          <button className="secondary" onClick={() => setRevealed({})}>
+            重新遮住
+          </button>
+        )}
+      </div>
+      {!list.length && <p>没有匹配的公式。</p>}
+      {list.map(([key, title, tex, note]) => {
+        const topic = topics.find(t => t.key === key)!;
+        const body = (
+          <>
+            <MathText text={`$$${tex}$$`} />
+            <p>{note}</p>
+          </>
+        );
+        return (
+          <article className="paper" key={key}>
+            <small>第 {topic.chapter} 章 · {topic.title}</small>
+            <h2>{title}</h2>
+            {quiz ? (
+              <Spoiler
+                block
+                className="mt-3"
+                revealed={Boolean(revealed[key])}
+                onRevealedChange={next => setRevealed(prev => ({ ...prev, [key]: next }))}
+                label={`公式「${title}」已隐藏，点击揭晓`}
+              >
+                {body}
+              </Spoiler>
+            ) : body}
+            <div className="actions mt-5">
+              <Link href={topic.href}>查看讲义 ↗</Link>
+              {topic.ids.length > 0 && <Link href={`/practice?ids=${topic.ids.join(',')}`}>练习 {topic.ids.length} 题 →</Link>}
+            </div>
+          </article>
+        );
+      })}
+    </main>
+  );
+}
+
+export default function Page() {
+  return (
+    <Suspense>
+      <Catalog />
+    </Suspense>
+  );
+}

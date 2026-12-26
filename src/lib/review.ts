@@ -15,11 +15,32 @@ export const plan = [
  {date:'27', weekday:'日',title:'90 分钟限时自测',chapters:[],note:'建议 13:30 开始，每章随机抽一道五星题。交卷后核对解答，晚上只重做错题。'},
  {date:'28', weekday:'一',title:'考前回忆与订正',chapters:[],note:'上午默写关键公式，回看错题的第一步。提前留出午餐和前往考场的时间。'},
 ];
+export const examWindowStart=Date.parse('2026-12-23T00:00:00+08:00');
 export const examStart=Date.parse('2026-12-28T13:30:00+08:00');
 export const duration=90*60000;
+const timelineDates=[
+ {label:'12.23',time:examWindowStart,showLabel:true},
+ {label:'12.24',time:Date.parse('2026-12-24T00:00:00+08:00'),showLabel:true},
+ {label:'12.25',time:Date.parse('2026-12-25T00:00:00+08:00'),showLabel:true},
+ {label:'12.26',time:Date.parse('2026-12-26T00:00:00+08:00'),showLabel:true},
+ {label:'12.27',time:Date.parse('2026-12-27T00:00:00+08:00'),showLabel:true},
+ {label:'12.28',time:Date.parse('2026-12-28T00:00:00+08:00'),showLabel:false},
+ {label:'12.28 13:30',time:examStart,showLabel:true},
+];
+export function examTimeline(now:number){
+ const span=examStart-examWindowStart;
+ const progress=Math.max(0,Math.min(1,(now-examWindowStart)/span));
+ const status=now<examStart?'upcoming':now<examStart+duration?'running':'ended';
+ return {
+  progress,
+  percent:Math.round(progress*1000)/10,
+  status,
+  milestones:timelineDates.map(m=>({...m,position:((m.time-examWindowStart)/span)*100,passed:now>=m.time})),
+ };
+}
 export function exam(now:number){
  const diff=examStart-now;
- const index=Math.max(0,Math.min(5,Math.floor((now-Date.parse('2026-12-23T00:00:00+08:00'))/86400000)));
+ const index=Math.max(0,Math.min(5,Math.floor((now-examWindowStart)/86400000)));
  const minutes=Math.ceil(diff/60000);
  return {index,started:diff<=0,label:diff<=-duration?'考试已结束':diff<=0?'考试进行中':`距开考 ${minutes>=1440?Math.floor(minutes/1440)+' 天 ':''}${Math.floor(minutes/60)%24} 小时 ${minutes%60} 分`};
 }

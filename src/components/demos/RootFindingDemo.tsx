@@ -2,7 +2,7 @@
 
 import { useState, useMemo } from 'react';
 import { Mafs, Coordinates, Plot, Point, Line, Theme, useMovablePoint } from 'mafs';
-import { DemoCard } from './DemoCard';
+import { DemoCard, DemoStat, DemoToggle } from './DemoCard';
 
 export function RootFindingDemo() {
   const [method, setMethod] = useState<'newton' | 'fixed' | 'bisection'>('newton');
@@ -74,8 +74,8 @@ export function RootFindingDemo() {
 
   return (
     <DemoCard
-      title="非线性方程求根（二分法 / 不动点蛛网 / Newton 切线法）"
-      description="求解 x² - 2 = 0（真根 √2 ≈ 1.4142）。拖动初值点 x₀ 并调节步数，直观对比二次收敛与线性收敛"
+      title="非线性方程求根（二分法 / 不动点 / Newton 法）"
+      description="求解 x² - 2 = 0（真根 √2 ≈ 1.4142），拖动初值点 x₀ 并改变步数，对比线性收敛与二次收敛的快慢"
       onReset={() => {
         x0Point.setPoint([2.2, 0]);
         setMethod('newton');
@@ -83,26 +83,15 @@ export function RootFindingDemo() {
       }}
       controls={
         <>
-          <div className="flex items-center gap-1 rounded-md border border-fd-border bg-fd-background p-0.5">
-            {([
-              ['newton', 'Newton 切线法'],
-              ['fixed', '不动点迭代'],
-              ['bisection', '二分法'],
-            ] as const).map(([key, label]) => (
-              <button
-                key={key}
-                type="button"
-                onClick={() => setMethod(key)}
-                className={`rounded px-2.5 py-1 font-medium transition-colors ${
-                  method === key
-                    ? 'bg-fd-primary text-fd-primary-foreground'
-                    : 'text-fd-muted-foreground hover:text-fd-foreground'
-                }`}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
+          <DemoToggle
+            value={method}
+            onChange={setMethod}
+            options={[
+              { value: 'newton', label: 'Newton 切线法' },
+              { value: 'fixed', label: '不动点迭代' },
+              { value: 'bisection', label: '二分法' },
+            ]}
+          />
 
           <label className="flex items-center gap-2">
             <span>迭代步数 k = {steps}</span>
@@ -120,22 +109,9 @@ export function RootFindingDemo() {
       }
       stats={
         <>
-          <div className="rounded-lg border border-fd-border bg-fd-background p-2.5">
-            <div className="text-fd-muted-foreground">当前迭代值 x_k</div>
-            <div className="mt-0.5 font-mono font-semibold text-blue-500">
-              {currentX.toFixed(8)}
-            </div>
-          </div>
-          <div className="rounded-lg border border-fd-border bg-fd-background p-2.5">
-            <div className="text-fd-muted-foreground">真根 √2</div>
-            <div className="mt-0.5 font-mono font-semibold">{root.toFixed(8)}</div>
-          </div>
-          <div className="rounded-lg border border-fd-border bg-fd-background p-2.5">
-            <div className="text-fd-muted-foreground">误差 |x_k - √2|</div>
-            <div className="mt-0.5 font-mono font-semibold text-emerald-500">
-              {err.toExponential(3)}
-            </div>
-          </div>
+          <DemoStat label="当前迭代值 xₖ" tone="primary">{currentX.toFixed(8)}</DemoStat>
+          <DemoStat label="真根 √2">{root.toFixed(8)}</DemoStat>
+          <DemoStat label="误差 |xₖ - √2|">{err.toExponential(3)}</DemoStat>
         </>
       }
     >

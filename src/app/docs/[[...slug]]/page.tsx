@@ -1,4 +1,4 @@
-import {ChapterReview} from '@/components/ChapterReview';
+import { ChapterReview, ResumeReading } from '@/components/ChapterReview';
 import { source } from '@/lib/source';
 import {
   DocsBody,
@@ -18,6 +18,7 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
   const page = source.getPage(params.slug);
   if (!page) notFound();
 
+  if (!params.slug?.length) return <ResumeReading />;
   const { body: MDX, toc } = await page.data.load();
   const chapter = Number(params.slug?.[0]?.slice(2)) || 0;
 

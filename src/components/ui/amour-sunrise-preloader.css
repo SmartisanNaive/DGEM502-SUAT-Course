@@ -1,0 +1,18 @@
+.amr-root { position: relative; width: 100%; overflow: hidden; user-select: none; }
+.amr-root svg { display: block; width: 100%; height: 100%; }
+.amr-pen { animation: amr-ink .48s steps(3) infinite alternate; }
+.amr-letter { transition: transform .42s cubic-bezier(.2,1.8,.4,1); }
+.amr-letter:hover { transform: rotate(var(--amr-sway)); }
+.amr-root[data-phase=bloom] .amr-letter { animation: amr-bounce calc(var(--amr-bloom) * .55) ease var(--amr-delay); }
+.amr-root[data-phase=bloom] .amr-mark { transform-box: fill-box; transform-origin: center; animation: amr-beat var(--amr-bloom) ease both; }
+.amr-root[data-phase=lift] .amr-disc { animation: amr-cover var(--amr-lift) cubic-bezier(.52,0,.18,1) both; }
+.amr-root[data-phase=lift] { animation: amr-out var(--amr-lift) both; }
+@keyframes amr-ink { from { transform: rotate(calc(-1 * var(--amr-boil))) } to { transform: rotate(var(--amr-boil)) } }
+@keyframes amr-bounce { 35% { transform: scale(.96,1.07) } 72% { transform: scale(1.02,.97) } }
+@keyframes amr-beat { 0% { transform: scale(.2) } 38% { transform: scale(1.16) } 62% { transform: scale(.93) } 85% { transform: scale(1.07) } }
+@keyframes amr-cover { 78%,100% { transform: scale(var(--amr-cover)) } }
+@keyframes amr-out { 0%,72% { opacity: 1 } 100% { opacity: 0 } }
+@media (prefers-reduced-motion: reduce) {
+  .amr-root, .amr-root * { animation: none !important; transition: none !important; }
+  .amr-letter:hover { transform: none }
+}

@@ -2,7 +2,7 @@
 
 import { useState, useMemo } from 'react';
 import { Mafs, Coordinates, Plot, Point, Line, Theme, useMovablePoint } from 'mafs';
-import { DemoCard } from './DemoCard';
+import { DemoCard, DemoStat, DemoToggle } from './DemoCard';
 
 function lagrangeEval(xs: number[], ys: number[], x: number): number {
   let sum = 0;
@@ -63,8 +63,8 @@ export function InterpolationDemo() {
 
   return (
     <DemoCard
-      title="Lagrange 插值与 Runge 现象交互演示"
-      description="对比等距节点与 Chebyshev 节点在高次插值时的边界振荡，拖动橙色探测点查看局部误差"
+      title="Lagrange 插值与 Runge 现象"
+      description="比较等距节点与 Chebyshev 节点在高次插值时的边缘振荡，拖动橙色探测点看各处误差"
       onReset={() => {
         setDegree(8);
         setNodeType('equidistant');
@@ -72,55 +72,23 @@ export function InterpolationDemo() {
       }}
       controls={
         <>
-          <div className="flex items-center gap-1 rounded-md border border-fd-border bg-fd-background p-0.5">
-            <button
-              type="button"
-              onClick={() => setNodeType('equidistant')}
-              className={`rounded px-2.5 py-1 font-medium transition-colors ${
-                nodeType === 'equidistant'
-                  ? 'bg-fd-primary text-fd-primary-foreground'
-                  : 'text-fd-muted-foreground hover:text-fd-foreground'
-              }`}
-            >
-              等距节点
-            </button>
-            <button
-              type="button"
-              onClick={() => setNodeType('chebyshev')}
-              className={`rounded px-2.5 py-1 font-medium transition-colors ${
-                nodeType === 'chebyshev'
-                  ? 'bg-fd-primary text-fd-primary-foreground'
-                  : 'text-fd-muted-foreground hover:text-fd-foreground'
-              }`}
-            >
-              Chebyshev 节点
-            </button>
-          </div>
+          <DemoToggle
+            value={nodeType}
+            onChange={setNodeType}
+            options={[
+              { value: 'equidistant', label: '等距节点' },
+              { value: 'chebyshev', label: 'Chebyshev 节点' },
+            ]}
+          />
 
-          <div className="flex items-center gap-1 rounded-md border border-fd-border bg-fd-background p-0.5">
-            <button
-              type="button"
-              onClick={() => setFnType('runge')}
-              className={`rounded px-2 py-1 font-medium transition-colors ${
-                fnType === 'runge'
-                  ? 'bg-fd-primary text-fd-primary-foreground'
-                  : 'text-fd-muted-foreground hover:text-fd-foreground'
-              }`}
-            >
-              Runge: 1/(1+25x²)
-            </button>
-            <button
-              type="button"
-              onClick={() => setFnType('sin')}
-              className={`rounded px-2 py-1 font-medium transition-colors ${
-                fnType === 'sin'
-                  ? 'bg-fd-primary text-fd-primary-foreground'
-                  : 'text-fd-muted-foreground hover:text-fd-foreground'
-              }`}
-            >
-              sin(πx)
-            </button>
-          </div>
+          <DemoToggle
+            value={fnType}
+            onChange={setFnType}
+            options={[
+              { value: 'runge', label: 'Runge: 1/(1+25x²)' },
+              { value: 'sin', label: 'sin(πx)' },
+            ]}
+          />
 
           <label className="flex items-center gap-2">
             <span>插值次数 n = {degree}</span>
@@ -138,28 +106,15 @@ export function InterpolationDemo() {
       }
       stats={
         <>
-          <div className="rounded-lg border border-fd-border bg-fd-background p-2.5">
-            <div className="text-fd-muted-foreground">当前节点分布</div>
-            <div className="mt-0.5 font-semibold">
-              {nodeType === 'equidistant' ? '等距节点（两端易振荡）' : 'Chebyshev 节点（抑制振荡）'}
-            </div>
-          </div>
-          <div className="rounded-lg border border-fd-border bg-fd-background p-2.5">
-            <div className="text-fd-muted-foreground">探测点 x = {probeX.toFixed(2)} 误差</div>
-            <div className="mt-0.5 font-mono font-semibold text-amber-500">
-              |f(x) - Pₙ(x)| = {probeErr.toFixed(4)}
-            </div>
-          </div>
-          <div className="rounded-lg border border-fd-border bg-fd-background p-2.5">
-            <div className="text-fd-muted-foreground">[-1, 1] 最大误差 ‖f - Pₙ‖∞</div>
-            <div
-              className={`mt-0.5 font-mono font-semibold ${
-                maxError > 0.3 ? 'text-red-500' : 'text-emerald-500'
-              }`}
-            >
-              {maxError.toFixed(4)}
-            </div>
-          </div>
+          <DemoStat label="当前节点分布">
+            {nodeType === 'equidistant' ? '等距节点（两端易振荡）' : 'Chebyshev 节点（抑制振荡）'}
+          </DemoStat>
+          <DemoStat label={`探测点 x = ${probeX.toFixed(2)} 误差`} tone="primary">
+            |f(x) - Pₙ(x)| = {probeErr.toFixed(4)}
+          </DemoStat>
+          <DemoStat label="[-1, 1] 最大误差 ‖f - Pₙ‖∞" tone={maxError > 0.3 ? 'warn' : 'default'}>
+            {maxError.toFixed(4)}
+          </DemoStat>
         </>
       }
     >

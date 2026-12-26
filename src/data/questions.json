@@ -83,7 +83,7 @@
     "prompt": "$x^{*} = 0.3012 \\times 10^{5}$ 是四舍五入得到的近似数，求其绝对误差限。",
     "options": [],
     "answer": null,
-    "solution": "填空\n\n末位对应十位，因此 $\\begin{array} {r} {\\varepsilon = \\frac {1} {2} \\times 10^{1} = 5} \\end{array}$"
+    "solution": "末位对应十位，因此 $\\begin{array} {r} {\\varepsilon = \\frac {1} {2} \\times 10^{1} = 5} \\end{array}$"
   },
   {
     "id": "1.5",
@@ -165,7 +165,7 @@
       },
       {
         "label": "D",
-        "text": "<sup>3</sup> 0.03/(4π)"
+        "text": "$\\sqrt[3]{0.03/(4\\pi)}$"
       }
     ],
     "answer": "B",
@@ -179,7 +179,7 @@
     "section": "基础概念与辨识",
     "stars": 5,
     "type": "fill",
-    "prompt": "将下列表达式改写为数值计算中较稳定的等价形式：\n\n(1) ${\\sqrt {191}} - {\\sqrt {190}} ;$ \n\n(2) ${\\sqrt {201}} - {\\sqrt {199}} ;$ \n\n(3) $2 - {\\sqrt {3.99}} ;$ \n\n(4) ${\\frac {1} {{\\sqrt {x + 1}} - {\\sqrt {x}}}} \\quad ( x \\geq 0 ) \\circ$",
+    "prompt": "将下列表达式改写为数值计算中较稳定的等价形式：\n\n(1) ${\\sqrt {191}} - {\\sqrt {190}} ;$ \n\n(2) ${\\sqrt {201}} - {\\sqrt {199}} ;$ \n\n(3) $2 - {\\sqrt {3.99}} ;$ \n\n(4) ${\\frac {1} {{\\sqrt {x + 1}} - {\\sqrt {x}}}} \\quad ( x \\geq 0 )$。",
     "options": [],
     "answer": null,
     "solution": "分别为\n\n$$\n\\frac {1}{\\sqrt {191} + \\sqrt {190}}, \\qquad \\frac {2}{\\sqrt {201} + \\sqrt {199}}, \\qquad \\frac {0.01}{2 + \\sqrt {3.99}}, \\qquad \\sqrt {x + 1} + \\sqrt {x}.\n$$\n\n均利用有理化消除相近正数相减造成的有效数字损失。"
@@ -298,7 +298,7 @@
     "number": 3,
     "title": "差商中的指数节点",
     "section": "基础概念与辨识",
-    "stars": 4,
+    "stars": 3,
     "type": "fill",
     "prompt": "设 $f ( x ) = x^{5} - 3 x^{3} + x - 1$ ，求 $f [ 3^{0} , 3^{1} ]$ 与 $f [ 3^{0} , 3^{1} , \\dots , 3^{5} ]$",
     "options": [],
@@ -311,9 +311,9 @@
     "number": 4,
     "title": "差商的对称性与递推",
     "section": "基础概念与辨识",
-    "stars": 4,
+    "stars": 3,
     "type": "fill",
-    "prompt": "已知 $f [ 1 , 4 , 3 , - 2 ] = 5 , f [ 3 , 1 , 4 , - 5 ] = 2$ ，求 $f [ 1 , 4 , 3 , - 2 , - 5 ]$ C",
+    "prompt": "已知 $f [ 1 , 4 , 3 , - 2 ] = 5 , f [ 3 , 1 , 4 , - 5 ] = 2$ ，求 $f [ 1 , 4 , 3 , - 2 , - 5 ]$。",
     "options": [],
     "answer": null,
     "solution": "利用差商对节点的对称性，将共同节点放在中间：\n\n$$\nf [ - 2, 1, 4, 3, - 5 ] = \\frac {f [ 1 , 4 , 3 , - 5 ] - f [ - 2 , 1 , 4 , 3 ]}{-5 - (- 2)} = \\frac {2 - 5}{-3} = 1.\n$$"
@@ -326,7 +326,7 @@
     "section": "基础概念与辨识",
     "stars": 4,
     "type": "fill",
-    "prompt": "设 $x_{0} , \\ldots , x_{n}$ 互异， $l_{i} ( x )$ 为相应的拉格朗日基函数。完成以下各式，并说明理由：\n\n(1) $\\textstyle \\sum_{i = 0}^{n} l_{i} ( x ) = \\_{} \\quad ;$ \n\n$P_{(2) 当}$ $n \\geq 1$ 时， $\\textstyle \\sum_{i = 0}^{n} ( x - x_{i} ) l_{i} ( x ) = \\_ ;$ \n\n(3) 当 $n \\geq 2$ 时， $\\begin{array} {r} {\\sum_{i = 0}^{n} ( x - x_{i} )^{2} l_{i} ( x ) = \\underline {{\\quad \\quad}} \\vdots} \\end{array}$ \n\n(4) 当 $n \\geq 2$ 时， $\\begin{array} {r} {\\sum_{i = 0}^{n} x_{i}^{2} l_{i} ( x ) = \\_ \\quad \\frac {\\ d} {\\ d t}^{\\dag}} \\end{array}$",
+    "prompt": "设 $x_{0} , \\ldots , x_{n}$ 互异， $l_{i} ( x )$ 为相应的拉格朗日基函数。完成以下各式，并说明理由：\n\n(1) $\\textstyle \\sum_{i = 0}^{n} l_{i} ( x ) = \\_\\_$ ；\n\n(2) 当 $n \\geq 1$ 时， $\\textstyle \\sum_{i = 0}^{n} ( x - x_{i} ) l_{i} ( x ) = \\_\\_$ ；\n\n(3) 当 $n \\geq 2$ 时， $\\textstyle \\sum_{i = 0}^{n} ( x - x_{i} )^{2} l_{i} ( x ) = \\_\\_$ ；\n\n(4) 当 $n \\geq 2$ 时， $\\textstyle \\sum_{i = 0}^{n} x_{i}^{2} l_{i} ( x ) = \\_\\_$ 。",
     "options": [],
     "answer": null,
     "solution": "答案依次为 $1 , 0 , 0 , x^{2} .$ 。对次数不超过n的多项式，插值能够精确再现。分别对 $1 , t , t^{2}$ 应用这一性质，得到（后两式分别要求 $n \\geq 1 , n \\geq 2 )$ \n\n$$\n\\sum_{i = 0}^{n} l_{i} (x) = 1, \\quad \\sum_{i = 0}^{n} x_{i} l_{i} (x) = x, \\quad \\sum_{i = 0}^{n} x_{i}^{2} l_{i} (x) = x^{2}.\n$$\n\n因此第 (2) 式为 $x \\cdot 1 - x = 0 {\\mathrm {;}}$ ；第 (3) 式展开为\n\n$$\nx^{2} \\sum_{i} l_{i} (x) - 2 x \\sum_{i} x_{i} l_{i} (x) + \\sum_{i} x_{i}^{2} l_{i} (x) = x^{2} - 2 x^{2} + x^{2} = 0.\n$$\n\n第(4) 式直接由二次多项式 $t^{2}$ 的插值精确性得到 $x^{2}$ 。"
@@ -337,7 +337,7 @@
     "number": 6,
     "title": "数据决定的实际插值次数",
     "section": "基础概念与辨识",
-    "stars": 4,
+    "stars": 3,
     "type": "fill",
     "prompt": "下列数据在 $\\Pi_{4}$ 中唯一确定的插值多项式，其实际次数是多少？\n\n$$\n\\begin{array}{c c c c c c} x & 0 & 1 & 2 & 3 & 4 \\\\ \\hline f (x) & - 1 & 2 & 0 & 3 & 5 \\end{array}\n$$",
     "options": [],
@@ -350,7 +350,7 @@
     "number": 7,
     "title": "线性插值的表达式",
     "section": "基础概念与辨识",
-    "stars": 4,
+    "stars": 3,
     "type": "choice",
     "prompt": "对 $f ( x ) = 1 / ( 1 + x )$ ，仅以端点 0, 1 为节点，在 [0, 1] 上作线性插值，其表达式为哪一个？",
     "options": [
@@ -434,7 +434,7 @@
     "section": "计算与应用",
     "stars": 5,
     "type": "solve",
-    "prompt": "已知下表，构造差商表，写出牛顿插值多项式，并估算f(2.5)。\n\n计算\n\n<table><tr><td>x</td><td>2</td><td>3</td><td>4</td><td>5</td></tr><tr><td>f(x)</td><td>4</td><td>6</td><td>12</td><td>18</td></tr></table>",
+    "prompt": "已知下表，构造差商表，写出牛顿插值多项式，并估算f(2.5)。\n\n<table><tr><td>x</td><td>2</td><td>3</td><td>4</td><td>5</td></tr><tr><td>f(x)</td><td>4</td><td>6</td><td>12</td><td>18</td></tr></table>",
     "options": [],
     "answer": null,
     "solution": "差商表可写为\n\n<table><tr><td>x</td><td>f[x]</td><td>一阶</td><td>二阶</td><td>三阶</td></tr><tr><td>2</td><td>4</td><td>2</td><td>2</td><td>-2/3</td></tr><tr><td>3</td><td>6</td><td>6</td><td>0</td><td></td></tr><tr><td>4</td><td>12</td><td>6</td><td></td><td></td></tr><tr><td>5</td><td>18</td><td></td><td></td><td></td></tr></table>\n\n故\n\n$$\np_{3} (x) = 4 + 2 (x - 2) + 2 (x - 2) (x - 3) - \\frac {2}{3} (x - 2) (x - 3) (x - 4).\n$$\n\n代入 x = 2.5 得 $p_{3}$(2.5) = 4.25。"
@@ -471,7 +471,7 @@
     "number": 15,
     "title": "反插值估算零点",
     "section": "计算与应用",
-    "stars": 4,
+    "stars": 3,
     "type": "solve",
     "prompt": "已知数据(0,−3),(2,5),(3,12)。用反插值，即以y 为自变量、x为因变量构造二次插值多项式，估算f在[0,3] 内的零点。",
     "options": [],
@@ -486,10 +486,10 @@
     "section": "计算与应用",
     "stars": 4,
     "type": "solve",
-    "prompt": "已知 $\\sqrt {x}$ 的数据表，构造差商表、写出牛顿插值多项式，并求 $\\sqrt {115}$ 的近似值。计算结果保留六位小数。\n\n<table><tr><td>x</td><td>100</td><td>121</td><td>144</td><td>169</td></tr><tr><td><eq>\\sqrt{x}</eq></td><td>10</td><td>11</td><td>12</td><td>13</td></tr></table>\n\n##",
+    "prompt": "已知 $\\sqrt {x}$ 的数据表，构造差商表、写出牛顿插值多项式，并求 $\\sqrt {115}$ 的近似值。计算结果保留六位小数。\n\n<table><tr><td>x</td><td>100</td><td>121</td><td>144</td><td>169</td></tr><tr><td>$\\sqrt{x}$</td><td>10</td><td>11</td><td>12</td><td>13</td></tr></table>",
     "options": [],
     "answer": null,
-    "solution": "以 $x_{0} = 100 , x_{1} = 121 , x_{2} = 144 , x_{3} = 169$ 为节点，按差商递推公式构造下表。同一列中，非空数据自上而下对应相邻节点构成的差商。\n\n<table><tr><td><eq>x_i</eq></td><td><eq>f(x_i)</eq></td><td>一阶差商</td><td>二阶差商</td><td>三阶差商</td></tr><tr><td>100</td><td>10</td><td></td><td></td><td></td></tr><tr><td>121</td><td>11</td><td><eq>\\frac{1}{21}</eq></td><td></td><td></td></tr><tr><td>144</td><td>12</td><td><eq>\\frac{1}{23}</eq></td><td><eq>-\\frac{1}{10626}</eq></td><td></td></tr><tr><td>169</td><td>13</td><td><eq>\\frac{1}{25}</eq></td><td><eq>-\\frac{1}{13800}</eq></td><td><eq>\\frac{1}{3187800}</eq></td></tr></table>\n\n例如二阶差商和三阶差商分别为\n\n$$\nf \\left[ x_{0}, x_{1}, x_{2} \\right] = \\frac {1 / 23 - 1 / 21}{144 - 100} = - \\frac {1}{10626}, \\quad f \\left[ x_{0}, x_{1}, x_{2}, x_{3} \\right] = \\frac {-1 / 13800 + 1 / 10626}{169 - 100} = \\frac {1}{3187800}.\n$$\n\n取每一阶差商的首个数据，得到牛顿插值多项式\n\n$$\n\\begin{array}{c} p_{3} (x) = 10 + \\frac {x - 100}{21} - \\frac {(x - 100) (x - 121)}{10626} \\\\ + \\frac {(x - 100) (x - 121) (x - 144)}{3187800}. \\end{array}\n$$\n\n因此 $p_{3} ( 115 ) \\approx 10.723574$ 。应保留保护位计算，不要先把三阶差商四舍五入成0.000000。"
+    "solution": "以 $x_{0} = 100 , x_{1} = 121 , x_{2} = 144 , x_{3} = 169$ 为节点，按差商递推公式构造下表。同一列中，非空数据自上而下对应相邻节点构成的差商。\n\n<table><tr><td>$x_i$</td><td>$f(x_i)$</td><td>一阶差商</td><td>二阶差商</td><td>三阶差商</td></tr><tr><td>100</td><td>10</td><td></td><td></td><td></td></tr><tr><td>121</td><td>11</td><td>$\\frac{1}{21}$</td><td></td><td></td></tr><tr><td>144</td><td>12</td><td>$\\frac{1}{23}$</td><td>$-\\frac{1}{10626}$</td><td></td></tr><tr><td>169</td><td>13</td><td>$\\frac{1}{25}$</td><td>$-\\frac{1}{13800}$</td><td>$\\frac{1}{3187800}$</td></tr></table>\n\n例如二阶差商和三阶差商分别为\n\n$$\nf \\left[ x_{0}, x_{1}, x_{2} \\right] = \\frac {1 / 23 - 1 / 21}{144 - 100} = - \\frac {1}{10626}, \\quad f \\left[ x_{0}, x_{1}, x_{2}, x_{3} \\right] = \\frac {-1 / 13800 + 1 / 10626}{169 - 100} = \\frac {1}{3187800}.\n$$\n\n取每一阶差商的首个数据，得到牛顿插值多项式\n\n$$\n\\begin{array}{c} p_{3} (x) = 10 + \\frac {x - 100}{21} - \\frac {(x - 100) (x - 121)}{10626} \\\\ + \\frac {(x - 100) (x - 121) (x - 144)}{3187800}. \\end{array}\n$$\n\n因此 $p_{3} ( 115 ) \\approx 10.723574$ 。应保留保护位计算，不要先把三阶差商四舍五入成0.000000。"
   },
   {
     "id": "2.17",
@@ -512,7 +512,7 @@
     "section": "综合练习",
     "stars": 5,
     "type": "solve",
-    "prompt": "已知 $f ( - 1 ) = 2 , f ( 0 ) = 1 , f ( 2 ) = 5$ 。分别用拉格朗日形式和牛顿形式构造次数不超过 2 的插值多项式，并计算 $p_{2} ( 1 )$ 。请说明为什么两种形式展开后必然相同。\n\n##",
+    "prompt": "已知 $f ( - 1 ) = 2 , f ( 0 ) = 1 , f ( 2 ) = 5$ 。分别用拉格朗日形式和牛顿形式构造次数不超过 2 的插值多项式，并计算 $p_{2} ( 1 )$ 。请说明为什么两种形式展开后必然相同。",
     "options": [],
     "answer": null,
     "solution": "拉格朗日形式为\n\n$$\np_{2} (x) = 2 \\frac {x (x - 2)}{3} - \\frac {(x + 1) (x - 2)}{2} + 5 \\frac {x (x + 1)}{6} = x^{2} + 1.\n$$\n\n按节点−1,0,2 排列，一阶差商为\n\n$$\nf [ - 1, 0 ] = - 1, \\qquad f [ 0, 2 ] = 2,\n$$\n\n二阶差商为 $f [ - 1 , 0 , 2 ] = ( 2 - ( - 1 ) ) / ( 2 - ( - 1 ) ) = 1$ 。于是牛顿形式为\n\n$$\np_{2} (x) = 2 - (x + 1) + (x + 1) x = x^{2} + 1.\n$$\n\n因此 $p_{2} ( 1 ) = 2$ 。三个互异节点唯一确定一个次数不超过2的插值多项式，两种构造满足相同插值条件，故必然相同。"
@@ -536,7 +536,7 @@
     "number": 20,
     "title": "给定端点函数值与斜率的插值",
     "section": "综合练习",
-    "stars": 4,
+    "stars": 1,
     "type": "solve",
     "prompt": "求次数不超过 3 的多项式p(x)，使其满足\n\n$$\np (0) = 0, \\qquad p^{\\prime} (0) = 1, \\qquad p (1) = 1, \\qquad p^{\\prime} (1) = 0.\n$$\n\n写出系数满足的方程，并在求解后核对四个条件。",
     "options": [],
@@ -549,7 +549,7 @@
     "number": 21,
     "title": "分段线性插值的实际最大误差",
     "section": "综合练习",
-    "stars": 4,
+    "stars": 3,
     "type": "solve",
     "prompt": "对 $f ( x ) = x^{2}$ ，在[0,2]上取节点0,1,2，构造分段线性插值函数 $I_{h} ( x )$ 。求 $\\mathrm{max}_{0 \\leq x \\leq 2} | f ( x ) - I_{h} ( x ) |$ ，并写出最大误差达到的位置。",
     "options": [],
@@ -607,10 +607,10 @@
     "section": "计算与应用",
     "stars": 4,
     "type": "solve",
-    "prompt": "已知数据\n\n$$\n\\begin{array}{c c c c c} x & 0.1 & 0.2 & 0.4 & 0.5 \\\\ \\hline y & 0.4 & 0.5 & 0.8 & 0.25 \\end{array}\n$$\n\n用经验式 $y = x / ( a x + b )$ 拟合。采用 $1 / y = a + b / x$ 的线性化方法，以变换后残差的平方和为目标，求$a , b ,$ 0",
+    "prompt": "已知数据\n\n$$\n\\begin{array}{c c c c c} x & 0.1 & 0.2 & 0.4 & 0.5 \\\\ \\hline y & 0.4 & 0.5 & 0.8 & 0.25 \\end{array}\n$$\n\n用经验式 $y = x / ( a x + b )$ 拟合。采用 $1 / y = a + b / x$ 的线性化方法，以变换后残差的平方和为目标，求 $a, b$。",
     "options": [],
     "answer": null,
-    "solution": "令 $z_{i} = 1 / x_{i} , w_{i} = 1 / y_{i}$ ，则法方程为\n\n$$\n\\left( \\begin{array}{c c} 4 & 19.5 \\\\ 19.5 & 135.25 \\end{array} \\right) \\binom{a}{b} = \\binom{9.75}{46.125}.\n$$\n\n解得 $a \\approx 2.60808709 , b \\approx - 0.03499222$ ，故\n\n$$\ny \\approx \\frac {x}{2.60808709 x - 0.03499222}.\n$$\n\n本解最小化 $\\textstyle \\sum_{i} ( 1 / y_{i} - a - b / x_{i} )^{2}$ ，并非直接最小化 $\\textstyle \\sum_{i} ( y_{i} - x_{i} / ( a x_{i} + b ) )^{2}$ o"
+    "solution": "令 $z_{i} = 1 / x_{i} , w_{i} = 1 / y_{i}$ ，则法方程为\n\n$$\n\\left( \\begin{array}{c c} 4 & 19.5 \\\\ 19.5 & 135.25 \\end{array} \\right) \\binom{a}{b} = \\binom{9.75}{46.125}.\n$$\n\n解得 $a \\approx 2.60808709 , b \\approx - 0.03499222$ ，故\n\n$$\ny \\approx \\frac {x}{2.60808709 x - 0.03499222}.\n$$\n\n本解最小化 $\\textstyle \\sum_{i} ( 1 / y_{i} - a - b / x_{i} )^{2}$ ，并非直接最小化 $\\textstyle \\sum_{i} ( y_{i} - x_{i} / ( a x_{i} + b ) )^{2}$。"
   },
   {
     "id": "3.4",
@@ -657,7 +657,7 @@
     "number": 7,
     "title": "两组二次拟合数据",
     "section": "计算与应用",
-    "stars": 4,
+    "stars": 3,
     "type": "solve",
     "prompt": "分别对下列两组数据用最小二乘法拟合 $y = a + b x + c x^{2}$ \n\n<table><tr><td>x</td><td>-1</td><td>0</td><td>1</td><td>2</td></tr><tr><td>甲组y</td><td>1</td><td>2</td><td>2</td><td>1</td></tr><tr><td>乙组y</td><td>-1</td><td>2</td><td>2</td><td>-1</td></tr></table>",
     "options": [],
@@ -688,7 +688,7 @@
     "prompt": "求下列矛盾方程组的最小二乘解：\n\n$$\n\\left\\{\\begin{array}{l} x_{1} + x_{2} = - 4, \\\\ x_{1} + 2 x_{2} = 7, \\\\ x_{1} - x_{2} = 2. \\end{array} \\right.\n$$",
     "options": [],
     "answer": null,
-    "solution": "令 $A = {\\left( \\begin{array} {l l} {1} & {1} \\\\ {1} & {2} \\\\ {1} & {-1} \\end{array} \\right)} , \\ b = ( - 4 , 7 , 2 )^{\\mathsf {T}}$ 。法方程为\n\n$$\nA^{\\mathsf {T}} A x = A^{\\mathsf {T}} b \\quad \\Longleftrightarrow \\quad \\left( \\begin{array}{c c} 3 & 2 \\\\ 2 & 6 \\end{array} \\right) \\binom{x_{1}}{x_{2}} = \\binom{5}{8}.\n$$\n\n解得 $x_{1} = x_{2} = 1$ 。此时 $A x - b = ( 6 , - 4 , - 2 )^{\\mathsf {T}}$ ，并且 $A^{\\mathsf {T}} ( A x - b ) = 0$ ，可作独立校验。\n\n综合练习"
+    "solution": "令 $A = {\\left( \\begin{array} {l l} {1} & {1} \\\\ {1} & {2} \\\\ {1} & {-1} \\end{array} \\right)} , \\ b = ( - 4 , 7 , 2 )^{\\mathsf {T}}$ 。法方程为\n\n$$\nA^{\\mathsf {T}} A x = A^{\\mathsf {T}} b \\quad \\Longleftrightarrow \\quad \\left( \\begin{array}{c c} 3 & 2 \\\\ 2 & 6 \\end{array} \\right) \\binom{x_{1}}{x_{2}} = \\binom{5}{8}.\n$$\n\n解得 $x_{1} = x_{2} = 1$ 。此时 $A x - b = ( 6 , - 4 , - 2 )^{\\mathsf {T}}$ ，并且 $A^{\\mathsf {T}} ( A x - b ) = 0$ ，可作独立校验。"
   },
   {
     "id": "3.10",
@@ -737,10 +737,10 @@
     "section": "基础概念与辨识",
     "stars": 5,
     "type": "fill",
-    "prompt": "填空：辛普森公式的代数精度为 ；五节点闭型牛顿–柯特斯公式（柯特斯公式）的代数精度为 ；含有9 个互异节点的插值型求积公式，其代数精度至少为 。",
+    "prompt": "填空：辛普森公式的代数精度为 ____；五节点闭型牛顿–柯特斯公式（柯特斯公式）的代数精度为 ____；含有 9 个互异节点的插值型求积公式，其代数精度至少为 ____。",
     "options": [],
     "answer": null,
-    "solution": "依次为 。前两者利用对称性比插值多项式次数多精确一次；一般 节点插值型公式对 $\\Pi_{8}$ 中所有多项式精确，不能仅由节点个数断定恰为8。"
+    "solution": "依次为 3, 5, 8。前两者利用对称性比插值多项式次数多精确一次；一般 9 节点插值型公式对 $\\Pi_{8}$ 中所有多项式精确，不能仅由节点个数断定恰为 8。"
   },
   {
     "id": "4.2",
@@ -804,7 +804,7 @@
     "number": 5,
     "title": "两点高斯–勒让德求积",
     "section": "基础概念与辨识",
-    "stars": 4,
+    "stars": 2,
     "type": "fill",
     "prompt": "用两点高斯–勒让德求积公式计算 $\\textstyle {\\int_{1}^{2} {\\frac {1} {y}} d y}$ Q",
     "options": [],
@@ -869,7 +869,7 @@
     "number": 10,
     "title": "不同分段数的复合梯形公式",
     "section": "基础概念与辨识",
-    "stars": 4,
+    "stars": 3,
     "type": "solve",
     "prompt": "用复合梯形公式计算 $\\textstyle \\int_{1}^{2} {\\sqrt {x}} d x$ ，并估计误差。分别取小区间数 n = 2 和 $n = 4$",
     "options": [],
@@ -882,12 +882,12 @@
     "number": 11,
     "title": "复合求积与误差界",
     "section": "基础概念与辨识",
-    "stars": 4,
+    "stars": 3,
     "type": "solve",
     "prompt": "分别用梯形公式和n = 4 的复合梯形公式计算 $\\textstyle \\int_{0}^{1} {\\frac {1} {1 + x}} d x$ ，并估计复合梯形公式的误差。",
     "options": [],
     "answer": null,
-    "solution": "$T = ( 1 + 1 / 2 ) / 2 = 0.75 \\circ \\ h = 1 / 4$ 时\n\n$$\nT_{4} = \\frac {1}{8} \\left[ 1 + 2 \\left(\\frac {4}{5} + \\frac {2}{3} + \\frac {4}{7}\\right) + \\frac {1}{2} \\right] \\approx 0.69702381.\n$$\n\n由 $f^{\\prime \\prime} ( x ) = 2 / ( 1 + x )^{3} \\leq 2 , ~ | R_{4} | \\leq 2 / ( 12 \\times 16 ) = 1 / 96 \\llangle$"
+    "solution": "$T = ( 1 + 1 / 2 ) / 2 = 0.75$。$h = 1 / 4$ 时\n\n$$\nT_{4} = \\frac {1}{8} \\left[ 1 + 2 \\left(\\frac {4}{5} + \\frac {2}{3} + \\frac {4}{7}\\right) + \\frac {1}{2} \\right] \\approx 0.69702381.\n$$\n\n由 $f^{\\prime \\prime} ( x ) = 2 / ( 1 + x )^{3} \\leq 2 , ~ | R_{4} | \\leq 2 / ( 12 \\times 16 ) = 1 / 96$。"
   },
   {
     "id": "4.12",
@@ -908,12 +908,12 @@
     "number": 13,
     "title": "积分区间与节点区间不同",
     "section": "基础概念与辨识",
-    "stars": 4,
+    "stars": 3,
     "type": "solve",
     "prompt": "确定以下公式中的系数，使代数精度尽量高，并说明代数精度 $( h > 0 )$ ）：\n\n$$\n\\int_{-2 h}^{2 h} f (x) d x \\approx A_{-1} f (- h) + A_{0} f (0) + A_{1} f (h).\n$$",
     "options": [],
     "answer": null,
-    "solution": "由 $1 , x , x^{2}$ 的精确性得\n\n$$\nA_{-1} + A_{0} + A_{1} = 4 h, \\quad A_{1} = A_{-1}, \\quad h^{2} (A_{-1} + A_{1}) = \\frac {16 h^{3}}{3}.\n$$\n\n所以 $A_{-1} = A_{1} = 8 h / 3 , A_{0} = - 4 h / 3 \\circ \\ x^{3}$ 也精确； $x^{4}$ 的积分为 $64 h^{5} / 5$ ，求积值为 $16 h^{5} / 3$ ，不相等。因此代数精度为 3。"
+    "solution": "由 $1 , x , x^{2}$ 的精确性得\n\n$$\nA_{-1} + A_{0} + A_{1} = 4 h, \\quad A_{1} = A_{-1}, \\quad h^{2} (A_{-1} + A_{1}) = \\frac {16 h^{3}}{3}.\n$$\n\n所以 $A_{-1} = A_{1} = 8 h / 3 , A_{0} = - 4 h / 3$。$x^{3}$ 也精确； $x^{4}$ 的积分为 $64 h^{5} / 5$ ，求积值为 $16 h^{5} / 3$ ，不相等。因此代数精度为 3。"
   },
   {
     "id": "4.14",
@@ -934,7 +934,7 @@
     "number": 15,
     "title": "非等距节点的求积公式",
     "section": "基础概念与辨识",
-    "stars": 4,
+    "stars": 3,
     "type": "solve",
     "prompt": "确定 $A_{0} , A_{1} , A_{2}$ ，使下式的代数精度尽量高，并指出代数精度：\n\n$$\n\\int_{0}^{3 h} f (x) d x \\approx A_{0} f (0) + A_{1} f (h) + A_{2} f (3 h), \\quad h > 0.\n$$",
     "options": [],
@@ -952,7 +952,7 @@
     "prompt": "给定 $f ( x ) = 1 / ( 1 + x )^{2}$ 的四舍五入数据：\n\n$$\n\\begin{array}{c c c c} x & 1.0 & 1.1 & 1.2 \\\\ \\hline f (x) & 0.2500 & 0.2268 & 0.2066 \\end{array}\n$$\n\n分别用三点公式估算三个节点处的 $f^{\\prime} ( x )$",
     "options": [],
     "answer": null,
-    "solution": "$h = 0.1 \\cdot$ 。在左端、中点、右端分别使用\n\n$$\nf^{\\prime} (1.0) \\approx \\frac {-3 f_{0} + 4 f_{1} - f_{2}}{2 h} = - 0.2470,\n$$\n\n$$\nf^{\\prime} (1.1) \\approx \\frac {f_{2} - f_{0}}{2 h} = - 0.2170,\n$$\n\n$$\nf^{\\prime} (1.2) \\approx \\frac {f_{0} - 4 f_{1} + 3 f_{2}}{2 h} = - 0.1870.\n$$\n\n按题给表值计算；若改用精确函数值，中间数值会略有不同。\n\n## 分析、辨析与证明"
+    "solution": "$h = 0.1$。在左端、中点、右端分别使用\n\n$$\nf^{\\prime} (1.0) \\approx \\frac {-3 f_{0} + 4 f_{1} - f_{2}}{2 h} = - 0.2470,\n$$\n\n$$\nf^{\\prime} (1.1) \\approx \\frac {f_{2} - f_{0}}{2 h} = - 0.2170,\n$$\n\n$$\nf^{\\prime} (1.2) \\approx \\frac {f_{0} - 4 f_{1} + 3 f_{2}}{2 h} = - 0.1870.\n$$\n\n按题给表值计算；若改用精确函数值，中间数值会略有不同。"
   },
   {
     "id": "4.17",
@@ -960,12 +960,12 @@
     "number": 17,
     "title": "含端点导数的求积余项",
     "section": "基础概念与辨识",
-    "stars": 4,
+    "stars": 2,
     "type": "solve",
-    "prompt": "对公式\n\n$$\n\\int_{0}^{1} f (x) d x \\approx A f (0) + B f (1) + C f^{\\prime} (0),\n$$\n\n求使代数精度尽量高的系数、代数精度及余项。假设 $f \\in C^{3} [ 0 , 1 ]$ 0",
+    "prompt": "对公式\n\n$$\n\\int_{0}^{1} f (x) d x \\approx A f (0) + B f (1) + C f^{\\prime} (0),\n$$\n\n求使代数精度尽量高的系数、代数精度及余项。假设 $f \\in C^{3} [ 0 , 1 ]$。",
     "options": [],
     "answer": null,
-    "solution": "对 1, $, x , x^{2}$ 精确要求 $A {+} B = 1 , B {+} C = 1 / 2 , B = 1 / 3$ ，得 $A = 2 / 3 , B = 1 / 3 , C = 1 / 6$ 。对 $x^{3}$ ，积分与求积值之差为 $1 / 4 - 1 / 3 = - 1 / 12 \\neq 0$ ，故代数精度为2。构造满足 $H ( 0 ) = f ( 0 ) , H^{\\prime} ( 0 ) = f^{\\prime} ( 0 ) , H ( 1 ) = f ( 1 )$ 的二次 Hermite插值多项式，则\n\n$$\nf (x) - H (x) = \\frac {f^{(3)} (\\xi_{x})}{6} x^{2} (x - 1).\n$$\n\n核函数 $x^{2} ( x - 1 )$ 不变号，积分中值定理给出\n\n$$\nR (f) = \\frac {f^{(3)} (\\xi)}{6} \\int_{0}^{1} x^{2} (x - 1) d x = - \\frac {1}{72} f^{(3)} (\\xi), \\quad 0 <   \\xi <   1.\n$$\n\n不能仅凭代数精度就无条件断言某种中值型余项成 $\\underline   \\vec {\\mathbf {\\nabla}} \\vec {\\mathbf {\\nu}} \\vec {\\mathbf {\\nu}} \\vec {\\mathbf {\\nu}} \\vec {\\mathbf {\\nu}} \\vec {\\mathbf {\\nu}} \\vec {\\mathbf {\\nu}} \\vec {\\mathbf {\\nu}} \\vec {\\mathbf {\\nu}} \\vec {\\mathbf {\\nu}} \\vec {\\mathbf {\\nu}} \\vec {\\mathbf {\\nu}} \\vec {\\mathbf {\\nu}} \\vec {\\mathbf {\\nu}} \\vec {\\mathbf {\\nu}} \\vec {\\mathbf {\\nu}} \\vec {\\mathbf {\\nu}} \\vec {\\mathbf {\\nu}} \\vec {\\mathbf {\\nu}} \\vec {\\mathbf {\\nu}} \\vec {\\mathbf {\\nu}} \\vec {\\mathbf {\\nu}} \\vec {\\mathbf {\\nu}} \\vec {\\mathbf {\\nu}} \\vec {\\mathbf {\\nu}} \\vec {\\mathbf {\\nu}} \\vec {\\mathbf {\\nu}} \\vec {\\mathbf {\\nu}} \\vec {\\mathbf {\\nu}} \\vec {\\mathbf {\\nu}} \\vec {\\mathbf {\\nu}} \\vec {\\mathbf {\\nu}} \\vec {\\mathbf {\\nu}} \\vec {\\mathbf {\\nu}} \\vec {\\mathbf {\\nu}} \\vec {\\mathbf {\\nu}} \\vec {\\mathbf {\\nu}} \\vec {\\mathbf {\\nu}} \\vec {\\mathbf {\\nu}} \\vec {\\mathbf {\\nu}} \\vec {\\mathbf {\\nu}} \\vec {\\mathbf {\\nu}} \\vec {\\mathbf {\\nu}} \\vec {\\mathbf {\\nu}} \\vec {\\mathbf {\\nu}} \\vec {\\mathbf {\\nu}} \\vec {\\mathbf \\nu} \\vec {\\nu} \\vec {\\mathbf {\\nu} \\nu} \\vec \\mathbf {\\nu} \\vec {\\nu \\nu} \\vec \\mathbf {\\nu} \\vec \\nu \\nu \\nu \\nu \\mathbf {\\nu} \\vec \\nu \\nu \\nu \\nu \\nu \\nu \\nu \\mathbf \\nu \\nu \\nu \\nu \\nu \\nu \\nu \\nu \\nu \\nu \\nu \\nu \\nu \\nu \\nu \\nu \\nu \\nu \\nu \\nu \\nu \\nu \\nu \\nu \\nu \\nu \\nu \\nu \\nu \\nu \\nu \\nu \\nu \\nu \\nu \\nu \\nu \\nu \\nu \\nu \\nu \\nu \\nu \\nu \\nu \\nu \\nu \\nu \\nu \\nu \\nu \\nu \\nu \\nu \\nu \\nu \\nu \\nu \\nu \\nu \\nu \\nu \\nu \\nu \\nu \\nu \\nu \\nu \\nu \\nu \\nu \\nu \\nu \\nu \\nu \\nu $ 。"
+    "solution": "对 $1, x, x^{2}$ 精确要求 $A {+} B = 1 , B {+} C = 1 / 2 , B = 1 / 3$ ，得 $A = 2 / 3 , B = 1 / 3 , C = 1 / 6$ 。对 $x^{3}$ ，积分与求积值之差为 $1 / 4 - 1 / 3 = - 1 / 12 \\neq 0$ ，故代数精度为2。构造满足 $H ( 0 ) = f ( 0 ) , H^{\\prime} ( 0 ) = f^{\\prime} ( 0 ) , H ( 1 ) = f ( 1 )$ 的二次 Hermite插值多项式，则\n\n$$\nf (x) - H (x) = \\frac {f^{(3)} (\\xi_{x})}{6} x^{2} (x - 1).\n$$\n\n核函数 $x^{2} ( x - 1 )$ 不变号，积分中值定理给出\n\n$$\nR (f) = \\frac {f^{(3)} (\\xi)}{6} \\int_{0}^{1} x^{2} (x - 1) d x = - \\frac {1}{72} f^{(3)} (\\xi), \\quad 0 <   \\xi <   1.\n$$\n\n不能仅凭代数精度就无条件断言某种中值型余项成立。"
   },
   {
     "id": "4.18",
@@ -1040,7 +1040,7 @@
     "section": "基础概念与辨识",
     "stars": 5,
     "type": "fill",
-    "prompt": "计算：\n\n(1) $A = {\\binom {3} {0}} \\quad {\\overset {-2} {4}} {\\bigg )}$ 的 $\\| A \\|_{\\infty}$ ；\n\n(2) $B = \\left( {\\begin{array} {l l} {3} & {-2} \\\\ {-2} & {4} \\end{array}} \\right)$ 的 $\\| B \\|_{\\infty}$ \n\n(3) $C = {\\binom {1} {3}} \\quad {\\begin{array} {l} {-1} \\\\ {3} \\end{array}}$ 的 $\\| C \\|_{\\infty} , \\| C \\|_{1} , \\| C \\|_{2}$ \n\n(4) $D = {\\left( \\begin{array} {l l} {1} & {4} \\\\ {-5} & {1} \\end{array} \\right)}$ 的 $\\| D \\|_{1}$",
+    "prompt": "计算：\n\n(1) $A = \\begin{pmatrix} 3 & -2 \\\\ 0 & 4 \\end{pmatrix}$ 的 $\\| A \\|_{\\infty}$ ；\n\n(2) $B = \\left( \\begin{array}{l l} 3 & -2 \\\\ -2 & 4 \\end{array} \\right)$ 的 $\\| B \\|_{\\infty}$ ；\n\n(3) $C = \\begin{pmatrix} 1 & -1 \\\\ 3 & 3 \\end{pmatrix}$ 的 $\\| C \\|_{\\infty} , \\| C \\|_{1} , \\| C \\|_{2}$ ；\n\n(4) $D = \\left( \\begin{array}{l l} 1 & 4 \\\\ -5 & 1 \\end{array} \\right)$ 的 $\\| D \\|_{1}$ 。",
     "options": [],
     "answer": null,
     "solution": "答案依次为5、6、(6,4, 18)、6。1-范数取最大绝对列和，无穷范数取最大绝对行和。对于 $C , C^{\\mathsf {T}} C =$ $\\left( {\\begin{array} {c c} {10} & {8} \\\\ {8} & {10} \\end{array}} \\right)$ ，最大特征值为18，故 $\\| C \\|_{2} = {\\sqrt {18}}$ C"
@@ -1053,10 +1053,10 @@
     "section": "基础概念与辨识",
     "stars": 5,
     "type": "fill",
-    "prompt": "设 $A = {\\binom {1} {1}} \\quad 1.2 )$ 。计算 $\\mathrm{cond}_{\\infty} ( A )$ 。若A不变，而 $b \\neq 0$ 的相对扰动（无穷范数）不超过0.01，求解$A x = b$ 时解的相对扰动上界。",
+    "prompt": "设 $A = \\begin{pmatrix} 1 & 1.2 \\\\ 1 & 1 \\end{pmatrix}$ 。计算 $\\mathrm{cond}_{\\infty} ( A )$ 。若 $A$ 不变，而 $b \\neq 0$ 的相对扰动（无穷范数）不超过 0.01，求解 $A x = b$ 时解的相对扰动上界。",
     "options": [],
     "answer": null,
-    "solution": "$A^{-1} = {\\binom {-5} {5}} \\quad {\\begin{array} {l} {6} \\\\ {-5} \\end{array}} {\\biggr )}$ ，所以\n\n$$\n\\kappa_{\\infty} (A) = 2.2 \\times 11 = 24.2, \\quad \\frac {\\| \\Delta x \\|_{\\infty}}{\\| x \\|_{\\infty}} \\leq 24.2 \\frac {\\| \\Delta b \\|_{\\infty}}{\\| b \\|_{\\infty}} \\leq 0.242.\n$$\n\n这是上界，不表示实际误差一定为24.2%。"
+    "solution": "$A^{-1} = \\begin{pmatrix} -5 & 6 \\\\ 5 & -5 \\end{pmatrix}$ ，所以\n\n$$\n\\kappa_{\\infty} (A) = 2.2 \\times 11 = 24.2, \\quad \\frac {\\| \\Delta x \\|_{\\infty}}{\\| x \\|_{\\infty}} \\leq 24.2 \\frac {\\| \\Delta b \\|_{\\infty}}{\\| b \\|_{\\infty}} \\leq 0.242.\n$$\n\n这是上界，不表示实际误差一定为 24.2%。"
   },
   {
     "id": "5.4",
@@ -1168,7 +1168,7 @@
     "prompt": "用Doolittle分解求解并计算系数矩阵的行列式：\n\n$$\n\\left( \\begin{array}{c c c} 2 & 1 & 2 \\\\ 4 & 3 & 1 \\\\ 6 & 1 & 5 \\end{array} \\right) x = \\left( \\begin{array}{c} 6 \\\\ 11 \\\\ 13 \\end{array} \\right).\n$$",
     "options": [],
     "answer": null,
-    "solution": "分解为\n\n$$\nL = \\left( \\begin{array}{c c c} 1 & 0 & 0 \\\\ 2 & 1 & 0 \\\\ 3 & - 2 & 1 \\end{array} \\right), \\quad U = \\left( \\begin{array}{c c c} 2 & 1 & 2 \\\\ 0 & 1 & - 3 \\\\ 0 & 0 & - 7 \\end{array} \\right).\n$$\n\n$L y = b$ 给出 $y = ( 6 , - 1 , - 7 )^{\\mathsf {T}}$ ，回代得 $x = ( 1 , 2 , 1 )^{\\mathsf {T}} \\circ \\mathsf {d e t} A = \\mathsf {d e t} U = 2 \\cdot 1 \\cdot ( - 7 ) = - 14 \\cdot$"
+    "solution": "分解为\n\n$$\nL = \\left( \\begin{array}{c c c} 1 & 0 & 0 \\\\ 2 & 1 & 0 \\\\ 3 & - 2 & 1 \\end{array} \\right), \\quad U = \\left( \\begin{array}{c c c} 2 & 1 & 2 \\\\ 0 & 1 & - 3 \\\\ 0 & 0 & - 7 \\end{array} \\right).\n$$\n\n$L y = b$ 给出 $y = ( 6 , - 1 , - 7 )^{\\mathsf {T}}$ ，回代得 $x = ( 1 , 2 , 1 )^{\\mathsf {T}}$。$\\det A = \\det U = 2 \\cdot 1 \\cdot ( - 7 ) = - 14$。"
   },
   {
     "id": "5.10",
@@ -1178,7 +1178,7 @@
     "section": "计算与应用",
     "stars": 4,
     "type": "solve",
-    "prompt": "用LU分解法求解\n\n计算\n\n$$\n\\left( \\begin{array}{c c c} 1 & 0 & 3 \\\\ 2 & 2 & 5 \\\\ 1 & 2 & 3 \\end{array} \\right) x = \\left( \\begin{array}{c} 7 \\\\ 12 \\\\ 7 \\end{array} \\right).\n$$",
+    "prompt": "用LU分解法求解\n\n$$\n\\left( \\begin{array}{c c c} 1 & 0 & 3 \\\\ 2 & 2 & 5 \\\\ 1 & 2 & 3 \\end{array} \\right) x = \\left( \\begin{array}{c} 7 \\\\ 12 \\\\ 7 \\end{array} \\right).\n$$",
     "options": [],
     "answer": null,
     "solution": "$L = {\\left( \\begin{array} {l l l} {1} & {0} & {0} \\\\ {2} & {1} & {0} \\\\ {1} & {1} & {1} \\end{array} \\right)}$ $U = \\left( {\\begin{array} {c c c} {1} & {0} & {3} \\\\ {0} & {2} & {-1} \\\\ {0} & {0} & {1} \\end{array}} \\right)$ 。前代得 $y = ( 7 , - 2 , 2 )^{\\top}$ ，回代得 $\\boldsymbol {x} = ( 1 , 0 , 2 )^{\\top}$"
@@ -1191,7 +1191,7 @@
     "section": "计算与应用",
     "stars": 4,
     "type": "solve",
-    "prompt": "设\n\n计算\n\n$$\nA = \\left( \\begin{array}{c c c} 1 & 1 & 1 \\\\ 2 & - 1 & - 1 \\\\ 2 & - 4 & 5 \\end{array} \\right).\n$$\n\n求 $A = L U ~ ( L$ 为单位下三角矩阵），并用该分解求解 $A x = ( 4 , - 1 , 1 )^{\\mathsf {T}}$",
+    "prompt": "设\n\n$$\nA = \\left( \\begin{array}{c c c} 1 & 1 & 1 \\\\ 2 & - 1 & - 1 \\\\ 2 & - 4 & 5 \\end{array} \\right).\n$$\n\n求 $A = L U ~ ( L$ 为单位下三角矩阵），并用该分解求解 $A x = ( 4 , - 1 , 1 )^{\\mathsf {T}}$",
     "options": [],
     "answer": null,
     "solution": "乘子为 $m_{21} = m_{31} = 2 , m_{32} = 2$ ，故\n\n$$\nL = \\left( \\begin{array}{c c c} 1 & 0 & 0 \\\\ 2 & 1 & 0 \\\\ 2 & 2 & 1 \\end{array} \\right), \\qquad U = \\left( \\begin{array}{c c c} 1 & 1 & 1 \\\\ 0 & - 3 & - 3 \\\\ 0 & 0 & 9 \\end{array} \\right).\n$$\n\n先得 $\\boldsymbol {y} = ( 4 , - 9 , 11 )^{\\top}$ ，再得 ${\\boldsymbol {x}} = ( 1 , 16 / 9 , 11 / 9 )^{\\mathsf {T}}$"
@@ -1220,7 +1220,7 @@
     "prompt": "用LU直接三角分解法求解\n\n$$\n\\left( \\begin{array}{c c c} 2 & 1 & 5 \\\\ 4 & 1 & 12 \\\\ - 2 & - 4 & 5 \\end{array} \\right) x = \\left( \\begin{array}{c} 11 \\\\ 27 \\\\ 12 \\end{array} \\right).\n$$",
     "options": [],
     "answer": null,
-    "solution": "$L = {\\left( \\begin{array} {l l l} {1} & {0} & {0} \\\\ {2} & {1} & {0} \\\\ {-1} & {3} & {1} \\end{array} \\right)}$ $U = \\left( \\begin{array} {c c c} {{2}} & {{1}} & {{5}} \\\\ {{0}} & {{-1}} & {{2}} \\\\ {{0}} & {{0}} & {{4}} \\end{array} \\right)$ $L y = b$ 给出 $\\boldsymbol {y} = ( 11 , 5 , 8 )^{\\top}$ ，Ux = y 给出 ${\\boldsymbol {x}} = ( 1 , - 1 , 2 )^{\\top}$ \n\n综合练习"
+    "solution": "$L = {\\left( \\begin{array} {l l l} {1} & {0} & {0} \\\\ {2} & {1} & {0} \\\\ {-1} & {3} & {1} \\end{array} \\right)}$ $U = \\left( \\begin{array} {c c c} {{2}} & {{1}} & {{5}} \\\\ {{0}} & {{-1}} & {{2}} \\\\ {{0}} & {{0}} & {{4}} \\end{array} \\right)$ $L y = b$ 给出 $\\boldsymbol {y} = ( 11 , 5 , 8 )^{\\top}$ ，Ux = y 给出 ${\\boldsymbol {x}} = ( 1 , - 1 , 2 )^{\\top}$ "
   },
   {
     "id": "5.14",
@@ -1267,7 +1267,7 @@
     "number": 17,
     "title": "向量范数之间的比较",
     "section": "计算与应用",
-    "stars": 4,
+    "stars": 3,
     "type": "solve",
     "prompt": "设 $x \\in \\mathbb{R}^{n}$ ，证明\n\n$$\n\\| x \\|_{\\infty} \\leq \\| x \\|_{1} \\leq n \\| x \\|_{\\infty}.\n$$\n\n当 $n \\geq 2$ 时，分别给出使左侧、右侧等号成立的非零向量例子。",
     "options": [],
@@ -1381,7 +1381,7 @@
     "section": "计算与应用",
     "stars": 5,
     "type": "solve",
-    "prompt": "用高斯–赛德尔法求解，写出迭代公式并讨论收敛性：\n\n计算\n\n$$\n\\left\\{\\begin{array}{l} 5 x_{1} + 2 x_{2} + x_{3} = - 12, \\\\ - x_{1} + 4 x_{2} + 2 x_{3} = 20, \\\\ 2 x_{1} - 3 x_{2} + 10 x_{3} = 3. \\end{array} \\right.\n$$\n\n未指定初值与停止阈值；计算演示可自取 $x^{( 0 )} = 0$",
+    "prompt": "用高斯–赛德尔法求解，写出迭代公式并讨论收敛性：\n\n$$\n\\left\\{\\begin{array}{l} 5 x_{1} + 2 x_{2} + x_{3} = - 12, \\\\ - x_{1} + 4 x_{2} + 2 x_{3} = 20, \\\\ 2 x_{1} - 3 x_{2} + 10 x_{3} = 3. \\end{array} \\right.\n$$\n\n未指定初值与停止阈值；计算演示可自取 $x^{( 0 )} = 0$",
     "options": [],
     "answer": null,
     "solution": "迭代公式为\n\n$$\n\\left\\{\\begin{array}{l} x_{1}^{(k + 1)} = (- 12 - 2 x_{2}^{(k)} - x_{3}^{(k)}) / 5, \\\\ x_{2}^{(k + 1)} = (20 + x_{1}^{(k + 1)} - 2 x_{3}^{(k)}) / 4, \\\\ x_{3}^{(k + 1)} = (3 - 2 x_{1}^{(k + 1)} + 3 x_{2}^{(k + 1)}) / 10. \\end{array} \\right.\n$$\n\n因为 $5 > 2 + 1 , 4 > 1 + 2 , 10 > 2 + 3$ ，系数矩阵严格行对角占优，故收敛。零初值的前三轮依次为(−2.4, 4.4, 2.1)、(−4.58, 2.805, 2.0575)、(−3.9335, 2.987875, 1.9830625)，趋于精确解 $( - 4 , 3 , 2 )^{\\mathsf {T}}$ 。"
@@ -1397,7 +1397,7 @@
     "prompt": "对方程组\n\n$$\n3 x_{1} + x_{2} = 1, \\quad x_{1} + 2 x_{2} - x_{3} = 1, \\quad - x_{2} + 2 x_{3} = 1,\n$$\n\n写出松弛因子 $\\omega = 1.5$ 的SOR迭代公式，并判断收敛性。",
     "options": [],
     "answer": null,
-    "solution": "按顺序更新：\n\n$$\n\\left\\{\\begin{array}{l} x_{1}^{(k + 1)} = - \\frac {1}{2} x_{1}^{(k)} + \\frac {1}{2} (1 - x_{2}^{(k)}), \\\\ x_{2}^{(k + 1)} = - \\frac {1}{2} x_{2}^{(k)} + \\frac {3}{4} (1 - x_{1}^{(k + 1)} + x_{3}^{(k)}), \\\\ x_{3}^{(k + 1)} = - \\frac {1}{2} x_{3}^{(k)} + \\frac {3}{4} (1 + x_{2}^{(k + 1)}). \\end{array} \\right.\n$$\n\n<sub>A</sub>对称，其顺序主子式为<sub>3,5,7</sub>，均为正，所以 <sub>A</sub>正定。由于 $0 < 1.5 < 2$ ，SOR方法收敛。\n\n## 分析、辨析与证明"
+    "solution": "按顺序更新：\n\n$$\n\\left\\{\\begin{array}{l} x_{1}^{(k + 1)} = - \\frac {1}{2} x_{1}^{(k)} + \\frac {1}{2} (1 - x_{2}^{(k)}), \\\\ x_{2}^{(k + 1)} = - \\frac {1}{2} x_{2}^{(k)} + \\frac {3}{4} (1 - x_{1}^{(k + 1)} + x_{3}^{(k)}), \\\\ x_{3}^{(k + 1)} = - \\frac {1}{2} x_{3}^{(k)} + \\frac {3}{4} (1 + x_{2}^{(k + 1)}). \\end{array} \\right.\n$$\n\n$A$ 对称，其顺序主子式为 $3, 5, 7$，均为正，所以 $A$ 正定。由于 $0 < 1.5 < 2$ ，SOR 方法收敛。"
   },
   {
     "id": "6.8",
@@ -1418,7 +1418,7 @@
     "number": 9,
     "title": "二阶系统两种方法的收敛关系",
     "section": "计算与应用",
-    "stars": 4,
+    "stars": 3,
     "type": "solve",
     "prompt": "设二阶方程组的系数矩阵 $A = \\left( a_{i j} \\right)$ 满足 $a_{11} a_{22} \\neq 0 ,$ 。证明雅可比法与高斯–赛德尔法“对任意初值收敛”的条件相同。",
     "options": [],
@@ -1431,7 +1431,7 @@
     "number": 10,
     "title": "迭代收敛与解对了什么方程",
     "section": "计算与应用",
-    "stars": 4,
+    "stars": 3,
     "type": "solve",
     "prompt": "已知 $A x = b$ ，其中 $A = \\left( \\begin{array} {l l} {1} & {2} \\\\ {0.3} & {1} \\end{array} \\right) , \\ b = ( 1 , 2 )^{\\top}$ C\n\n(1) 讨论雅可比法的收敛性；\n\n(2) 考虑迭代 $x^{( k + 1 )} = x^{( k )} + \\alpha ( A x^{( k )} + b )$ ，求使该迭代对任意初值收敛的α范围，并核对其极限是否为 $A x = b$ 的解。",
     "options": [],
@@ -1472,7 +1472,7 @@
     "section": "综合练习",
     "stars": 4,
     "type": "solve",
-    "prompt": "设 $a , b \\in \\mathbb{R}$ \n\n$$\nA = \\left( \\begin{array}{c c c} 10 & a & 0 \\\\ b & 10 & b \\\\ 0 & a & 5 \\end{array} \\right), \\qquad \\det A \\neq 0.\n$$\n\n用 $a , b$ 表示解 $A x = c$ 的雅可比法和高斯–赛德尔法对任意初值收敛的充要条件。请写出两个迭代矩阵及其特征多项式。\n\n##",
+    "prompt": "设 $a , b \\in \\mathbb{R}$ \n\n$$\nA = \\left( \\begin{array}{c c c} 10 & a & 0 \\\\ b & 10 & b \\\\ 0 & a & 5 \\end{array} \\right), \\qquad \\det A \\neq 0.\n$$\n\n用 $a , b$ 表示解 $A x = c$ 的雅可比法和高斯–赛德尔法对任意初值收敛的充要条件。请写出两个迭代矩阵及其特征多项式。",
     "options": [],
     "answer": null,
     "solution": "把每个方程分别解出对角位置上的未知量，可得\n\n$$\nB_{J} = \\left( \\begin{array}{c c c} 0 & - a / 10 & 0 \\\\ - b / 10 & 0 & - b / 10 \\\\ 0 & - a / 5 & 0 \\end{array} \\right).\n$$\n\n高斯–赛德尔法依次代入新分量，得到\n\n$$\nB_{G} = \\left( \\begin{array}{c c c} 0 & - a / 10 & 0 \\\\ 0 & a b / 100 & - b / 10 \\\\ 0 & - a^{2} b / 500 & a b / 50 \\end{array} \\right).\n$$\n\n相应特征多项式为\n\n$$\n\\det (\\lambda I - B_{J}) = \\lambda \\left(\\lambda^{2} - \\frac {3 a b}{100}\\right), \\quad \\det (\\lambda I - B_{G}) = \\lambda^{2} \\left(\\lambda - \\frac {3 a b}{100}\\right).\n$$\n\n即使 $a b < 0$ ，仍应取复特征值的模，因此\n\n$$\n\\rho (B_{J}) = \\sqrt {\\frac {3 | a b |}{100}}, \\qquad \\rho (B_{G}) = \\frac {3 | a b |}{100}.\n$$\n\n两种方法收敛的充要条件均为 $\\boxed {| a b | < 100 / 3} ,$"
@@ -1498,7 +1498,7 @@
     "section": "基础概念与辨识",
     "stars": 5,
     "type": "fill",
-    "prompt": "在初值充分接近目标根、函数具备所需光滑性的条件下：\n\n(1) 牛顿法求单根通常至少为几阶收敛？\n\n(2) 未作重根修正的牛顿法求 $m > 1$ 的重根，通常为几阶收敛？\n\n(3) 对 $( x - 3.4 )^{3} ( x + 2 ) = 0$ ，牛顿法求 $x = - 2$ 时为几阶收敛？\n\n##",
+    "prompt": "在初值充分接近目标根、函数具备所需光滑性的条件下：\n\n(1) 牛顿法求单根通常至少为几阶收敛？\n\n(2) 未作重根修正的牛顿法求 $m > 1$ 的重根，通常为几阶收敛？\n\n(3) 对 $( x - 3.4 )^{3} ( x + 2 ) = 0$ ，牛顿法求 $x = - 2$ 时为几阶收敛？",
     "options": [],
     "answer": null,
     "solution": "依次为至少2阶、1阶、2阶。重根情形有 $\\begin{array} {r} {e_{k + 1} = \\frac {m - 1} {m} e_{k} + O ( e_{k}^{2} )} \\end{array}$ 。第三问的目标根−2是单根；另一个根的重数不决定此处收敛阶。且 $f^{\\prime \\prime} ( - 2 ) \\neq 0$ ，因此确为二阶。"
@@ -1541,10 +1541,10 @@
     "section": "基础概念与辨识",
     "stars": 4,
     "type": "fill",
-    "prompt": "对方程 $x^{3} - a = 0$ 使用牛顿法，写出计算 $\\sqrt [ 3 ] {a}$ 的迭代公式。\n\n##",
+    "prompt": "对方程 $x^{3} - a = 0$ 使用牛顿法，写出计算 $\\sqrt [ 3 ] {a}$ 的迭代公式。",
     "options": [],
     "answer": null,
-    "solution": "取 $f ( x ) = x^{3} - a , f^{\\prime} ( x ) = 3 x^{2}$ ，所以\n\n$$\nx_{k + 1} = x_{k} - \\frac {x_{k}^{3} - a}{3 x_{k}^{2}} = \\frac {1}{3} \\left(2 x_{k} + \\frac {a}{x_{k}^{2}}\\right), \\quad x_{k} \\neq 0.\n$$\n\n方程必须写成 $x^{3} - a = 0$ ，不是 $x^{3} + a = 0$ C"
+    "solution": "取 $f ( x ) = x^{3} - a , f^{\\prime} ( x ) = 3 x^{2}$ ，所以\n\n$$\nx_{k + 1} = x_{k} - \\frac {x_{k}^{3} - a}{3 x_{k}^{2}} = \\frac {1}{3} \\left(2 x_{k} + \\frac {a}{x_{k}^{2}}\\right), \\quad x_{k} \\neq 0.\n$$\n\n方程必须写成 $x^{3} - a = 0$ ，不是 $x^{3} + a = 0$。"
   },
   {
     "id": "7.4",
@@ -1567,7 +1567,7 @@
     "section": "计算与应用",
     "stars": 5,
     "type": "solve",
-    "prompt": "分别对下列方程确认给定区间含根，并按误差上界确定所需折半次数。本题约定：完成 k 次区间折半后，用保留区间的中点作为近似根。\n\n$$\n\\begin{array}{c c c} {f (x)} & {[ a, b ]} & {\\text {误差要求}} \\\\ \\hline {1 - x - \\sin x} & {[ 0, 1 ]} & {\\leq 0.5 \\times 10^{-4}} \\\\ {x^{5} - x - 1} & {[ 1, 2 ]} & {<   10^{-3}} \\\\ {x^{4} - 4 x^{2} + x + 1} & {[ 0, 1 ]} & {<   10^{-3}} \\\\ {x^{3} + 4 x^{2} - 10} & {[ 1, 2 ]} & {\\leq 0.5 \\times 10^{-3}} \\end{array}\n$$\n\n##",
+    "prompt": "分别对下列方程确认给定区间含根，并按误差上界确定所需折半次数。本题约定：完成 k 次区间折半后，用保留区间的中点作为近似根。\n\n$$\n\\begin{array}{c c c} {f (x)} & {[ a, b ]} & {\\text {误差要求}} \\\\ \\hline {1 - x - \\sin x} & {[ 0, 1 ]} & {\\leq 0.5 \\times 10^{-4}} \\\\ {x^{5} - x - 1} & {[ 1, 2 ]} & {<   10^{-3}} \\\\ {x^{4} - 4 x^{2} + x + 1} & {[ 0, 1 ]} & {<   10^{-3}} \\\\ {x^{3} + 4 x^{2} - 10} & {[ 1, 2 ]} & {\\leq 0.5 \\times 10^{-3}} \\end{array}\n$$",
     "options": [],
     "answer": null,
     "solution": "四行的端点函数值分别为(1,−sin1)、(−1,29)、(1,−1)、(−5,14)，均异号。连续性保证区间含根；第一行还可由 $f^{\\prime} = - 1 - \\cos x < 0$ 得唯一性。折半 k 次后，区间长度为 $( b - a ) / 2^{k}$ ，故中点误差不超过$( b - a ) / 2^{k + 1}$ 。四行所需k 依次为\n\n$$\n\\boxed {14, \\quad 9, \\quad 9, \\quad 10}.\n$$\n\n若另约定“第一次取原区间中点记作第1次迭代”，则第n个中点的误差界是 $( b - a ) / 2^{n}$ ，所需中点序号依次为 15,10,10,11。两者只差计数约定，不是精度理论矛盾。"
@@ -1580,10 +1580,10 @@
     "section": "计算与应用",
     "stars": 4,
     "type": "solve",
-    "prompt": "推导计算 $\\sqrt {\\alpha + 1} \\ \\left( \\alpha > 0 \\right)$ <sub>）的牛顿迭代公式，并计算</sub> √<sub>128.6，迭代三步。为统一计算，取</sub> $x_{0} = 11$",
+    "prompt": "推导计算 $\\sqrt {\\alpha + 1} \\ ( \\alpha > 0 )$ 的牛顿迭代公式，并计算 $\\sqrt{128.6}$，迭代三步。为统一计算，取 $x_{0} = 11$。",
     "options": [],
     "answer": null,
-    "solution": "取 $f ( x ) = x^{2} - ( \\alpha + 1 )$ ，则\n\n$$\nx_{k + 1} = \\frac {1}{2} \\left(x_{k} + \\frac {\\alpha + 1}{x_{k}}\\right).\n$$\n\n对 $\\alpha + 1 = 128.6$ ，计算得到\n\n$$\nx_{1} = 11.3454545455, \\quad x_{2} = 11.3401952214, \\quad x_{3} = 11.3401940019.\n$$\n\n计算中保留保护位，只在最终显示时舍入。\n\n## 分析、辨析与证明"
+    "solution": "取 $f ( x ) = x^{2} - ( \\alpha + 1 )$ ，则\n\n$$\nx_{k + 1} = \\frac {1}{2} \\left(x_{k} + \\frac {\\alpha + 1}{x_{k}}\\right).\n$$\n\n对 $\\alpha + 1 = 128.6$ ，计算得到\n\n$$\nx_{1} = 11.3454545455, \\quad x_{2} = 11.3401952214, \\quad x_{3} = 11.3401940019.\n$$\n\n计算中保留保护位，只在最终显示时舍入。"
   },
   {
     "id": "7.7",
@@ -1591,7 +1591,7 @@
     "number": 7,
     "title": "不收敛的平方根迭代",
     "section": "计算与应用",
-    "stars": 4,
+    "stars": 3,
     "type": "solve",
     "prompt": "方程 $x^{3} - x^{2} - 0.8 = 0$ 在 $x_{0} = 1.5$ 附近有一个正根。判断 $x_{k + 1} = \\sqrt {x_{k}^{3} - 0.8}$ 在该根附近是否收敛。",
     "options": [],
@@ -1604,7 +1604,7 @@
     "number": 8,
     "title": "倒数平方根迭代的收敛性",
     "section": "计算与应用",
-    "stars": 4,
+    "stars": 3,
     "type": "solve",
     "prompt": "方程 $x^{3} - x^{2} - 1 = 0$ 在1.5 附近有一个根。判断 $x_{k + 1} = \\sqrt {1 / ( x_{k} - 1 )}$ 在该根附近的收敛性。",
     "options": [],
@@ -1648,7 +1648,7 @@
     "prompt": "对方程 $3 - 6 x + \\cos x = 0$ ，取初值 $x_{0} = 1.5$ 。构造简单迭代格式并证明收敛。",
     "options": [],
     "answer": null,
-    "solution": "取 $\\begin{array} {r} {\\varphi ( x ) = \\frac {1} {2} + \\frac {1} {6} \\cos x} \\end{array}$ 。有 $\\varphi ( \\mathbb{R} ) \\subset [ 1 / 3 , 2 / 3 ]$ ，且 $| \\varphi^{\\prime} | \\leq 1 / 6 < 1$ ，所以任何实初值均收敛到唯一根，特别是 $x_{0} = 1.5$ 。不能只用 $| \\varphi^{\\prime} ( 1.5 ) | < 1$ 代替区间压缩证明。该方程的根必在 $[ 1 / 3 , 2 / 3 ]$ 0"
+    "solution": "取 $\\begin{array} {r} {\\varphi ( x ) = \\frac {1} {2} + \\frac {1} {6} \\cos x} \\end{array}$ 。有 $\\varphi ( \\mathbb{R} ) \\subset [ 1 / 3 , 2 / 3 ]$ ，且 $| \\varphi^{\\prime} | \\leq 1 / 6 < 1$ ，所以任何实初值均收敛到唯一根，特别是 $x_{0} = 1.5$ 。不能只用 $| \\varphi^{\\prime} ( 1.5 ) | < 1$ 代替区间压缩证明。该方程的根必在 $[ 1 / 3 , 2 / 3 ]$。"
   },
   {
     "id": "7.12",
@@ -1658,7 +1658,7 @@
     "section": "计算与应用",
     "stars": 4,
     "type": "solve",
-    "prompt": "辨析\n\n$^{\\ast} x_{k + 1} = 2 x_{k} - c ( x_{k}^{2} - 3 )$ 至少平方收敛到 $\\sqrt {3}$ 时， $c = \\mathrm {~ \\_ ~}^{\\ast}$ 请先判断是否存在这样的常数 c，并说明理由。\n\n##",
+    "prompt": "“$x_{k + 1} = 2 x_{k} - c ( x_{k}^{2} - 3 )$ 至少平方收敛到 $\\sqrt {3}$ 时， $c = \\underline{\\quad}$。”请先判断是否存在这样的常数 $c$，并说明理由。",
     "options": [],
     "answer": null,
     "solution": "不存在。若 $r = {\\sqrt {3}}$ 为极限，则连续性要求 $r = \\varphi ( r )$ ；但\n\n$$\n\\varphi (\\sqrt {3}) = 2 \\sqrt {3} - c (3 - 3) = 2 \\sqrt {3} \\neq \\sqrt {3}.\n$$\n\n所以无论如何选c都不可能收敛到 ${\\sqrt {3}} ,$ 。若拟修订为 $x_{k + 1} = x_{k} - c ( x_{k}^{2} - 3 )$ ，才可由 $\\varphi^{\\prime} ( {\\sqrt {3}} ) = 1 {-} 2 c {\\sqrt {3}} = 0$ 得 $c = 1 / ( 2 \\sqrt {3} )$ ，且局部二阶收敛。"
@@ -1682,7 +1682,7 @@
     "number": 14,
     "title": "有理迭代的三阶收敛",
     "section": "计算与应用",
-    "stars": 4,
+    "stars": 3,
     "type": "solve",
     "prompt": "设 $m \\geq 2$ 为整数， $a > 0 , \\ r = a^{1 / m}$ 。考虑\n\n$$\nx_{k + 1} = \\varphi (x_{k}), \\quad \\varphi (x) = x \\frac {(m - 1) x^{m} + (m + 1) a}{(m + 1) x^{m} + (m - 1) a}.\n$$\n\n证明：当初值充分接近r 时，该迭代至少三阶收敛。",
     "options": [],
@@ -1697,10 +1697,10 @@
     "section": "综合练习",
     "stars": 5,
     "type": "solve",
-    "prompt": "用二分法求 $x^{2} - x - 1 = 0$ 的正根，从初始区间[1,2]开始。每次计算当前区间中点的函数值，并保留异号区间。以最终保留区间的中点作为近似根，要求误差小于 。列出各轮中点、函数值的符号及保留区间，并给出有保证的误差上界。",
+    "prompt": "用二分法求 $x^{2} - x - 1 = 0$ 的正根，从初始区间[1,2]开始。每次计算当前区间中点的函数值，并保留异号区间。以最终保留区间的中点作为近似根，要求误差小于 0.05。列出各轮中点、函数值的符号及保留区间，并给出有保证的误差上界。",
     "options": [],
     "answer": null,
-    "solution": "记 $f ( x ) = x^{2} - x - 1 \\circ \\ f ( 1 ) = - 1 , f ( 2 ) = 1$ ，且在 [1, 2] 上 $f^{\\prime} ( x ) = 2 x - 1 > 0$ ，故区间内只有一个根。\n\n<table><tr><td>轮次</td><td>中点</td><td>函数值符号</td><td>保留区间</td></tr><tr><td>1</td><td>3/2</td><td>-</td><td>[3/2,2]</td></tr><tr><td>2</td><td>7/4</td><td>+</td><td>[3/2,7/4]</td></tr><tr><td>3</td><td>13/8</td><td>+</td><td>[3/2,13/8]</td></tr><tr><td>4</td><td>25/16</td><td>-</td><td>[25/16,13/8]</td></tr></table>\n\n四次缩小后区间长度为1/16。取该区间的中点\n\n$$\n\\widehat {x} = \\frac {1}{2} \\left(\\frac {25}{16} + \\frac {13}{8}\\right) = \\frac {51}{32},\n$$\n\n则 $| \\widehat {x} - x^{*} | \\leq 1 / 32 = 0.03125 < 0.05$ 。第三次缩小后的中点误差上界仍为 $1 / 16 > 0.05$ ，所以按区间长b度保证精度需缩小四次。"
+    "solution": "记 $f ( x ) = x^{2} - x - 1$。$f ( 1 ) = - 1 , f ( 2 ) = 1$ ，且在 [1, 2] 上 $f^{\\prime} ( x ) = 2 x - 1 > 0$ ，故区间内只有一个根。\n\n<table><tr><td>轮次</td><td>中点</td><td>函数值符号</td><td>保留区间</td></tr><tr><td>1</td><td>3/2</td><td>-</td><td>[3/2,2]</td></tr><tr><td>2</td><td>7/4</td><td>+</td><td>[3/2,7/4]</td></tr><tr><td>3</td><td>13/8</td><td>+</td><td>[3/2,13/8]</td></tr><tr><td>4</td><td>25/16</td><td>-</td><td>[25/16,13/8]</td></tr></table>\n\n四次缩小后区间长度为1/16。取该区间的中点\n\n$$\n\\widehat {x} = \\frac {1}{2} \\left(\\frac {25}{16} + \\frac {13}{8}\\right) = \\frac {51}{32},\n$$\n\n则 $| \\widehat {x} - x^{*} | \\leq 1 / 32 = 0.03125 < 0.05$ 。第三次缩小后的中点误差上界仍为 $1 / 16 > 0.05$ ，所以按区间长度保证精度需缩小四次。"
   },
   {
     "id": "7.16",
@@ -1721,7 +1721,7 @@
     "number": 17,
     "title": "牛顿法与弦截法的一步计算",
     "section": "综合练习",
-    "stars": 4,
+    "stars": 2,
     "type": "solve",
     "prompt": "设 $f ( x ) = x^{3} - 3 x - 1$ 6\n\n（1） 写出牛顿迭代式，并从 $x_{0} = 2$ 计算 $x_{1}$ 。\n\n（2） 写出弦截迭代式，并从 $x_{0} = 2 , x_{1} = 1.9$ 计算 $x_{2}$ 。\n\n结果可保留分数，并说明两种方法是否需要计算导数。",
     "options": [],
@@ -1749,10 +1749,10 @@
     "section": "基础概念与辨识",
     "stars": 5,
     "type": "solve",
-    "prompt": "设 $A = {\\binom {1} {3}} \\ 2 )$ ，计算谱半径 ρ(A) 与 $\\operatorname{cond}_{1} ( A )$ C\n\n填空",
+    "prompt": "设 $A = \\begin{pmatrix} 1 & 2 \\\\ 3 & 1 \\end{pmatrix}$ ，计算谱半径 $\\rho(A)$ 与 $\\operatorname{cond}_{1} ( A )$。",
     "options": [],
     "answer": null,
-    "solution": "特征方程 $( \\lambda - 1 )^{2} - 6 = 0$ ，故 $\\begin{array}{c} \\lambda = 1 \\pm {\\sqrt {6}} , \\rho ( A ) = 1 + {\\sqrt {6}} \\circ A^{-1} = {\\binom {-1 / 5} {3 / 5}} \\quad 2 / 5  \\\\ {3 / 5} & {-1 / 5} \\end{array} ) , \\| A \\|_{1} = 4 , \\| A^{-1} \\|_{1} =$ $4 / 5$ ，因此 $\\operatorname{cond}_{1} ( A ) = {16} / {5}$"
+    "solution": "特征方程 $( \\lambda - 1 )^{2} - 6 = 0$ ，故 $\\lambda = 1 \\pm \\sqrt {6} , \\rho ( A ) = 1 + \\sqrt {6}$。$A^{-1} = \\begin{pmatrix} -1 / 5 & 2 / 5 \\\\ 3 / 5 & -1 / 5 \\end{pmatrix} , \\| A \\|_{1} = 4 , \\| A^{-1} \\|_{1} = 4 / 5$ ，因此 $\\operatorname{cond}_{1} ( A ) = 16 / 5$。"
   },
   {
     "id": "8.2",
@@ -1765,7 +1765,7 @@
     "prompt": "设 $A = {\\left( \\begin{array} {l l} {1} & {1} \\\\ {-5} & {1} \\end{array} \\right)}$ ，计算 $\\rho ( A )$ 和 $\\operatorname{cond}_{1} ( A )$",
     "options": [],
     "answer": null,
-    "solution": "特征值为 $1 \\pm i {\\sqrt {5}}$ ，模均为 $\\sqrt {6}$ ，故 $\\begin{array} {r} {\\rho ( A ) = \\sqrt {6} \\circ A^{-1} = \\frac {1} {6} \\left( \\begin{array} {l l} {1} & {-1} \\\\ {5} & {1} \\end{array} \\right)} \\end{array}$ ，所以 $\\| A \\|_{1} = 6 , \\| A^{-1} \\|_{1} = 1$ ，条件数为 $6 \\textdegree$ 。谱半径应取复特征值的模，不是实部。"
+    "solution": "特征值为 $1 \\pm i \\sqrt {5}$ ，模均为 $\\sqrt {6}$ ，故 $\\rho ( A ) = \\sqrt {6}$。$A^{-1} = \\frac {1} {6} \\begin{pmatrix} 1 & -1 \\\\ 5 & 1 \\end{pmatrix}$ ，所以 $\\| A \\|_{1} = 6 , \\| A^{-1} \\|_{1} = 1$ ，条件数为 $6$ 。谱半径应取复特征值的模，不是实部。"
   },
   {
     "id": "8.3",
@@ -1775,10 +1775,10 @@
     "section": "基础概念与辨识",
     "stars": 4,
     "type": "fill",
-    "prompt": "设 $A = {\\binom {3} {2}} \\ 1 )$ ，计算 $\\rho ( A ) , \\| A \\|_{\\infty} , {\\mathrm{cond}}_{1} ( A )$",
+    "prompt": "设 $A = \\begin{pmatrix} 3 & 4 \\\\ 2 & 1 \\end{pmatrix}$ ，计算 $\\rho ( A ) , \\| A \\|_{\\infty} , \\mathrm{cond}_{1} ( A )$ 。",
     "options": [],
     "answer": null,
-    "solution": "特征方程为 $\\lambda^{2} - 4 \\lambda - 5 = 0$ ，特征值 5, −1，故 $\\rho ( A ) = 5 \\circ \\| A \\|_{\\infty} = 7$ 。又\n\n$$\nA^{-1} = \\left( \\begin{array}{c c} - 1 / 5 & 4 / 5 \\\\ 2 / 5 & - 3 / 5 \\end{array} \\right), \\quad \\| A \\|_{1} = 5, \\quad \\| A^{-1} \\|_{1} = 7 / 5,\n$$\n\n所以 $\\operatorname{cond}_{1} ( A ) = 7 .$ 。条件数计算中的两个范数必须使用同一种类型。"
+    "solution": "特征方程为 $\\lambda^{2} - 4 \\lambda - 5 = 0$ ，特征值 5, −1，故 $\\rho ( A ) = 5$，$\\| A \\|_{\\infty} = 7$ 。又\n\n$$\nA^{-1} = \\left( \\begin{array}{c c} - 1 / 5 & 4 / 5 \\\\ 2 / 5 & - 3 / 5 \\end{array} \\right), \\quad \\| A \\|_{1} = 5, \\quad \\| A^{-1} \\|_{1} = 7 / 5,\n$$\n\n所以 $\\operatorname{cond}_{1} ( A ) = 7 .$ 。条件数计算中的两个范数必须使用同一种类型。"
   },
   {
     "id": "8.4",
@@ -1799,9 +1799,9 @@
     "number": 5,
     "title": "Givens 旋转与反射的两种 QR 路线",
     "section": "计算与应用",
-    "stars": 4,
+    "stars": 1,
     "type": "solve",
-    "prompt": "设\n\n$$\nB = \\left( \\begin{array}{c c c} 0 & 2 & 0 \\\\ 2 & 1 & 2 \\\\ 0 & 2 & 1 \\end{array} \\right).\n$$\n\n分别用平面旋转和Householder反射构造 $B = Q R$ 0",
+    "prompt": "设\n\n$$\nB = \\left( \\begin{array}{c c c} 0 & 2 & 0 \\\\ 2 & 1 & 2 \\\\ 0 & 2 & 1 \\end{array} \\right).\n$$\n\n分别用平面旋转和Householder反射构造 $B = Q R$。",
     "options": [],
     "answer": null,
     "solution": "旋转路线。令\n\n$$\nG_{12} = \\left( \\begin{array}{c c c} 0 & 1 & 0 \\\\ - 1 & 0 & 0 \\\\ 0 & 0 & 1 \\end{array} \\right), \\qquad G_{23} = \\left( \\begin{array}{c c c} 1 & 0 & 0 \\\\ 0 & - 1 / \\sqrt {2} & 1 / \\sqrt {2} \\\\ 0 & - 1 / \\sqrt {2} & - 1 / \\sqrt {2} \\end{array} \\right).\n$$\n\n则\n\n$$\nR = G_{23} G_{12} B = \\left( \\begin{array}{c c c} 2 & 1 & 2 \\\\ 0 & 2 \\sqrt {2} & 1 / \\sqrt {2} \\\\ 0 & 0 & - 1 / \\sqrt {2} \\end{array} \\right), \\quad Q = G_{12}^{\\mathsf {T}} G_{23}^{\\mathsf {T}} = \\left( \\begin{array}{c c c} 0 & 1 / \\sqrt {2} & 1 / \\sqrt {2} \\\\ 1 & 0 & 0 \\\\ 0 & 1 / \\sqrt {2} & - 1 / \\sqrt {2} \\end{array} \\right).\n$$\n\n反射路线。可用\n\n$$\nH_{1} = \\left( \\begin{array}{c c c} 0 & 1 & 0 \\\\ 1 & 0 & 0 \\\\ 0 & 0 & 1 \\end{array} \\right), \\quad H_{2} = \\left( \\begin{array}{c c c} 1 & 0 & 0 \\\\ 0 & 1 / \\sqrt {2} & 1 / \\sqrt {2} \\\\ 0 & 1 / \\sqrt {2} & - 1 / \\sqrt {2} \\end{array} \\right).\n$$\n\n二者均为反射矩阵， $R = H_{2} H_{1} B , Q = H_{1} H_{2}$ 给出相同结果。可取反射向量 $( 1 , - 1 , 0 )^{\\mathsf {T}}$ 与 $( 0 , 1 - \\sqrt {2} , 1 )^{\\top}$ 验证。"
@@ -1825,12 +1825,12 @@
     "number": 7,
     "title": "位移反幂法为何选中目标特征值",
     "section": "综合练习",
-    "stars": 4,
+    "stars": 1,
     "type": "solve",
     "prompt": "设 $A = \\mathrm{diag} ( 2 , 5 , 8 )$ ，用位移反幂法求最接近 $p = 4$ 的特征值。\n\n（1） 写出 $( A - 4 I )^{-1}$ 的三个特征值，说明迭代趋向A的哪一个特征值。\n\n（2） 取 $\\boldsymbol {u}_{0} = ( 1 , 1 , 1 )^{\\top}$ ，依次解 $( A - 4 I ) v_{k} = u_{k - 1}$ ，再令 $u_{k} = v_{k} / \\lVert v_{k} \\rVert_{\\infty}$ 。计算 $u_{1} , u_{2}$ ，并指出其方向趋向哪个坐标轴。",
     "options": [],
     "answer": null,
-    "solution": "（1） $A - 4 I = \\mathrm{diag} ( - 2 , 1 , 4 )$ ，所以逆矩阵的特征值为 $- 1 / 2 , 1 , 1 / 4$ 。模最大的特征值为 ，对应A的特征值 $4 + 1 / 1 = 5$ ，它也是距离位移4 最近的特征值。\n\n（2）第一轮解得 $v_{1} = ( - 1 / 2 , 1 , 1 / 4 )^{\\mathsf {T}}$ ，无穷范数为 1，所以\n\n$$\nu_{1} = (- 1 / 2, 1, 1 / 4)^{\\mathsf {T}}.\n$$\n\n第二轮解得 $v_{2} = ( 1 / 4 , 1 , 1 / 16 )^{\\mathsf {T}}$ ，范数仍为 1，所以\n\n$$\nu_{2} = (1 / 4, 1, 1 / 16)^{\\mathsf {T}}.\n$$\n\n一般地 $u_{k} = ( ( - 1 / 2 )^{k} , 1 , ( 1 / 4 )^{k} )^{\\mathsf {T}}$ ，趋向 $e_{2} = ( 0 , 1 , 0 )^{\\top}$ 。该初值在目标特征向量方向上有非零分量；实际计算应解线性方程组，不必显式求逆。\n\n计算"
+    "solution": "（1） $A - 4 I = \\mathrm{diag} ( - 2 , 1 , 4 )$ ，所以逆矩阵的特征值为 $- 1 / 2 , 1 , 1 / 4$ 。模最大的特征值为 1，对应 $A$ 的特征值 $4 + 1 / 1 = 5$ ，它也是距离位移4 最近的特征值。\n\n（2）第一轮解得 $v_{1} = ( - 1 / 2 , 1 , 1 / 4 )^{\\mathsf {T}}$ ，无穷范数为 1，所以\n\n$$\nu_{1} = (- 1 / 2, 1, 1 / 4)^{\\mathsf {T}}.\n$$\n\n第二轮解得 $v_{2} = ( 1 / 4 , 1 , 1 / 16 )^{\\mathsf {T}}$ ，范数仍为 1，所以\n\n$$\nu_{2} = (1 / 4, 1, 1 / 16)^{\\mathsf {T}}.\n$$\n\n一般地 $u_{k} = ( ( - 1 / 2 )^{k} , 1 , ( 1 / 4 )^{k} )^{\\mathsf {T}}$ ，趋向 $e_{2} = ( 0 , 1 , 0 )^{\\top}$ 。该初值在目标特征向量方向上有非零分量；实际计算应解线性方程组，不必显式求逆。"
   },
   {
     "id": "9.1",
@@ -1840,7 +1840,7 @@
     "section": "基础概念与辨识",
     "stars": 5,
     "type": "fill",
-    "prompt": "显式欧拉法的单步局部截断误差为O(h )，在通常的稳定性与光滑性条件下，其全局误差为O(h )。这里局部截断误差不除以步长。",
+    "prompt": "显式欧拉法的单步局部截断误差为 $O(h^{\\underline{\\ \\ }})$，在通常的稳定性与光滑性条件下，其全局误差为 $O(h^{\\underline{\\ \\ }})$。这里局部截断误差不除以步长。",
     "options": [],
     "answer": null,
     "solution": "分别填 2,1。精确解泰勒展开为 $y ( x_{n + 1} ) ~ = ~ y ( x_{n} ) + h y^{\\prime} ( x_{n} ) + {\\textstyle {\\frac {1} {2}}} h^{2} y^{\\prime \\prime} ( x_{n} ) + O ( h^{3} )$ ，故单步缺陷为$\\textstyle {\\frac {1} {2}} h^{2} y^{\\prime \\prime} ( x_{n} ) + O ( h^{3} )$ 。若某资料将局部缺陷除以 h 后再定义“局部截断误差”，相应量为 $O ( h )$ ；必须先统一定义。"
@@ -1912,7 +1912,7 @@
     "prompt": "用显式欧拉公式求解 $y^{\\prime} = x - y + 1 , y ( 0 ) = 1$ ，区间为 [0, 0.6]，步长 h = 0.2。",
     "options": [],
     "answer": null,
-    "solution": "递推式为 $y_{n + 1} = 0.8 y_{n} + 0.2 x_{n} + 0.2$ 0\n\n<table><tr><td><eq>x_n</eq></td><td>0</td><td>0.2</td><td>0.4</td><td>0.6</td></tr><tr><td><eq>y_n</eq></td><td>1</td><td>1</td><td>1.04</td><td>1.112</td></tr></table>\n\n第一步斜率为 0−1+1 = 0，故第一个近似值仍为1。"
+    "solution": "递推式为 $y_{n + 1} = 0.8 y_{n} + 0.2 x_{n} + 0.2$。\n\n<table><tr><td>$x_n$</td><td>0</td><td>0.2</td><td>0.4</td><td>0.6</td></tr><tr><td>$y_n$</td><td>1</td><td>1</td><td>1.04</td><td>1.112</td></tr></table>\n\n第一步斜率为 0−1+1 = 0，故第一个近似值仍为1。"
   },
   {
     "id": "9.6",
@@ -1948,10 +1948,10 @@
     "section": "计算与应用",
     "stars": 4,
     "type": "solve",
-    "prompt": "用改进欧拉法（预测后一次校正）解 $y^{\\prime} = - 2 y - 4 x , y ( 0 ) = 2$ ，区间 [0, 0.2]，步长 $h = 0.1$ 0",
+    "prompt": "用改进欧拉法（预测后一次校正）解 $y^{\\prime} = - 2 y - 4 x , y ( 0 ) = 2$ ，区间 [0, 0.2]，步长 $h = 0.1$。",
     "options": [],
     "answer": null,
-    "solution": "第一步\n\n$$\n\\bar {y}_{1} = 2 + 0.1 (- 4) = 1.6, \\quad y_{1} = 2 + 0.05 [ - 4 + (- 2 \\times 1.6 - 4 \\times 0.1) ] = 1.62.\n$$\n\n第二步\n\n$$\n\\bar {y}_{2} = 1.62 + 0.1 (- 2 \\times 1.62 - 0.4) = 1.256,\n$$\n\n$$\ny_{2} = 1.62 + 0.05 [ (- 3.64) + (- 2 \\times 1.256 - 0.8) ] = 1.2724.\n$$\n\n两步更新都应以本轮已校正的 $y_{n}$ 为起点。\n\n## 分析、辨析与证明"
+    "solution": "第一步\n\n$$\n\\bar {y}_{1} = 2 + 0.1 (- 4) = 1.6, \\quad y_{1} = 2 + 0.05 [ - 4 + (- 2 \\times 1.6 - 4 \\times 0.1) ] = 1.62.\n$$\n\n第二步\n\n$$\n\\bar {y}_{2} = 1.62 + 0.1 (- 2 \\times 1.62 - 0.4) = 1.256,\n$$\n\n$$\ny_{2} = 1.62 + 0.05 [ (- 3.64) + (- 2 \\times 1.256 - 0.8) ] = 1.2724.\n$$\n\n两步更新都应以本轮已校正的 $y_{n}$ 为起点。"
   },
   {
     "id": "9.9",
@@ -1959,7 +1959,7 @@
     "number": 9,
     "title": "用泰勒展开构造二阶多步法",
     "section": "计算与应用",
-    "stars": 4,
+    "stars": 1,
     "type": "solve",
     "prompt": "设初值问题为 $y^{\\prime} = f ( x , y ) , y ( x_{0} ) = y_{0}$ ，记 $f_{n} = f ( x_{n} , y_{n} )$ 。用泰勒展开确定",
     "options": [],
@@ -2000,10 +2000,10 @@
     "section": "综合练习",
     "stars": 5,
     "type": "solve",
-    "prompt": "计算与分析\n\n考虑初值问题\n\n$$\ny^{\\prime} = - 4 (y - x^{2}) + 2 x, \\qquad y (0) = 1.\n$$\n\n（1） 用显式欧拉法，取h = 0.1，计算 $y_{1} , y_{2}$ \n\n（2） 考察同一方法两条数值轨道之差。求使误差放大因子的模严格小于1 的正步长范围。\n\n（3） 若改用隐式梯形法，其误差放大因子是什么？对 $h > 0$ 是否有同样的稳定步长限制？",
+    "prompt": "考虑初值问题\n\n$$\ny^{\\prime} = - 4 (y - x^{2}) + 2 x, \\qquad y (0) = 1.\n$$\n\n（1） 用显式欧拉法，取h = 0.1，计算 $y_{1} , y_{2}$ \n\n（2） 考察同一方法两条数值轨道之差。求使误差放大因子的模严格小于1 的正步长范围。\n\n（3） 若改用隐式梯形法，其误差放大因子是什么？对 $h > 0$ 是否有同样的稳定步长限制？",
     "options": [],
     "answer": null,
-    "solution": "（1）显式欧拉更新为\n\n$$\ny_{n + 1} = y_{n} + h [ - 4 (y_{n} - x_{n}^{2}) + 2 x_{n} ].\n$$\n\n因此 $y_{1} = 1 + 0.1 ( - 4 ) = 0.6$ \n\n$$\ny_{2} = 0.6 + 0.1 [ - 4 (0.6 - 0.01) + 0.2 ] = \\boxed {0.384}.\n$$\n\n（2）两条轨道的差满足 $e_{n + 1} = ( 1 - 4 h ) e_{n}$ 。要求 $| 1 - 4 h | < 1$ ，得到 $\\boxed {0 < h < 1 / 2}$ ；两个端点均不满足严格衰减。\n\n## （3）梯形法两条轨道之差满足\n\n$$\ne_{n + 1} = e_{n} + \\frac {h}{2} [ - 4 e_{n} - 4 e_{n + 1} ],\n$$\n\n所以误差放大因子为 $R ( h ) = ( 1 - 2 h ) / ( 1 + 2 h )$ 。对一切 $h > 0 , \\ \\vert R ( h ) \\vert < 1$ ，因而没有上述稳定性步长限制。但稳定不等于精确，仍需按精度要求选择步长。"
+    "solution": "（1）显式欧拉更新为\n\n$$\ny_{n + 1} = y_{n} + h [ - 4 (y_{n} - x_{n}^{2}) + 2 x_{n} ].\n$$\n\n因此 $y_{1} = 1 + 0.1 ( - 4 ) = 0.6$ \n\n$$\ny_{2} = 0.6 + 0.1 [ - 4 (0.6 - 0.01) + 0.2 ] = \\boxed {0.384}.\n$$\n\n（2）两条轨道的差满足 $e_{n + 1} = ( 1 - 4 h ) e_{n}$ 。要求 $| 1 - 4 h | < 1$ ，得到 $\\boxed {0 < h < 1 / 2}$ ；两个端点均不满足严格衰减。\n\n（3）梯形法两条轨道之差满足\n\n$$\ne_{n + 1} = e_{n} + \\frac {h}{2} [ - 4 e_{n} - 4 e_{n + 1} ],\n$$\n\n所以误差放大因子为 $R ( h ) = ( 1 - 2 h ) / ( 1 + 2 h )$ 。对一切 $h > 0 , \\ \\vert R ( h ) \\vert < 1$ ，因而没有上述稳定性步长限制。但稳定不等于精确，仍需按精度要求选择步长。"
   },
   {
     "id": "9.13",
@@ -2011,7 +2011,7 @@
     "number": 13,
     "title": "高阶方程化为一阶方程组",
     "section": "综合练习",
-    "stars": 4,
+    "stars": 2,
     "type": "solve",
     "prompt": "将初值问题\n\n$$\ny^{\\prime \\prime} = y^{\\prime} (1 - y^{2}) - y, \\qquad y (0) = 1, \\qquad y^{\\prime} (0) = 0\n$$\n\n化为等价的一阶方程组，写出向量初值。再用显式欧拉法，取 $h = 0.1$ ，计算对 $y ( 0.1 )$ 和 $y^{\\prime} ( 0.1 )$ 的一次近似。",
     "options": [],

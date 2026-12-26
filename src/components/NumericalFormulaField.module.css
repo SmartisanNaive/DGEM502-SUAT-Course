@@ -1,0 +1,33 @@
+.field {
+  --formula-field-0: #294f63;
+  --formula-field-1: #326f6c;
+  --formula-field-2: #5b9584;
+  --formula-field-3: #8ab39e;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  opacity: .72;
+  background:
+    radial-gradient(ellipse at 0% 30%, #5eead42e, transparent 46%),
+    radial-gradient(ellipse at 100% 72%, #2dd4bf29, transparent 48%);
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+:global(.dark) .field {
+  --formula-field-0: #648d9b;
+  --formula-field-1: #72a79d;
+  --formula-field-2: #9bbcaf;
+  --formula-field-3: #b2d0c0;
+}
+
+.canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@media (max-width: 740px) {
+  .field { opacity: .55; }
+}
